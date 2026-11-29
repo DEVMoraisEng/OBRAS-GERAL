@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T15:00:43.262374+00:00",
+ "updated_at": "2026-11-29T18:41:58.972614+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8131,7 +8131,7 @@
    "data_venda": "2026-09-03",
    "eng": "Caio Araujo",
    "entregou_casa": "NÃO",
-   "processo_conforme": "NÃO",
+   "processo_conforme": "SIM",
    "casa_apta_vistoria": "NÃO",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
@@ -8142,7 +8142,7 @@
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
-   "apta_desde": null
+   "apta_desde": "2026-11-29"
   },
   {
    "id": "3adc5ab532d380c6bec1fbe4b2d86aa6",
@@ -10591,18 +10591,18 @@
    "data_venda": "2026-09-30",
    "eng": "Isaac Natan",
    "entregou_casa": "NÃO",
-   "processo_conforme": "NÃO",
+   "processo_conforme": "SIM",
    "casa_apta_vistoria": "NÃO",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": null,
+   "contador": "{\"a\":{\"ini\":\"2026-09-30\",\"acc\":0,\"ret\":\"2026-09-30\",\"trav\":null},\"r\":{},\"em\":\"2026-11-29T18:41:25.179Z\",\"por\":\"sistema\",\"origem\":\"venda\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
-   "apta_desde": null
+   "apta_desde": "2026-11-29"
   },
   {
    "id": "33cc5ab532d3808f9dfad41ccbf1ef9f",
