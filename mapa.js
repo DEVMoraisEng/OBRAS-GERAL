@@ -960,13 +960,17 @@ function pintarOcs(){
   const corpo=vis.slice().sort((a,b)=>String(a.criada_em||"9999").localeCompare(String(b.criada_em||"9999"))||(a.numero||0)-(b.numero||0)).map(it=>{
     const d=ocDoc(it), ac=OC_ACAO[it.acao]||{l:it.acao,d:""}, dias=it.criada_em?difDias(it.criada_em,hoje):null;
     const ir=d&&d.ref?`onclick="MapaObras.irPara('${esc(d.setor||"")}','${esc(d.ref)}')"`:"";
-    const atraso=ocEsperaEng(it)&&dias!=null&&dias>=7?` <span class="chip" style="background:#dc5b2f" title="OC criada há ${dias} dias e ainda sem a conferência do engenheiro">${dias} dias</span>`:(ocEsperaEng(it)&&dias!=null?` <span class="quem">${dias<=0?"hoje":"há "+dias+" dia"+(dias===1?"":"s")}</span>`:"");
+    /* 01/12/2026 (dono): o mesmo contador de dias corridos também na data da SOLICITAÇÃO — é o prazo mais longo
+       e o que se usa para cobrar o fornecedor. Mesma regra da criação da OC: some depois do SIM. */
+    const chipDias=(n,oque)=>ocEsperaEng(it)&&n!=null&&n>=7?` <span class="chip" style="background:#dc5b2f" title="${oque} há ${n} dias e ainda sem a conferência do engenheiro">${n} dias</span>`:(ocEsperaEng(it)&&n!=null?` <span class="quem">${n<=0?"hoje":"há "+n+" dia"+(n===1?"":"s")}</span>`:"");
+    const atraso=chipDias(dias,"OC criada");
+    const diasSol=it.solicitacao_em?difDias(it.solicitacao_em,hoje):null, atrasoSol=chipDias(diasSol,"Solicitação feita");
     /* 16/11 (tarde): arquivo na aba Arquivos da OC (o robô confere) = NF anexada → linha vermelha */
     const nf=Number(it.anexos)>0;
     return `<tr class="${nf?"oc-nf":""}"><td class="end" ${ir}>${esc(it.obra||"—")}${nf?`<div><span class="chip oc-nf-chip" title="${esc(it.anexos_nomes||"")}">📎 NF anexada${it.anexos>1?" ("+it.anexos+" arquivos)":""}</span></div>`:""}</td>
       <td>${esc(it.fornecedor||"")}<div class="quem" title="${esc(ac.d)}">${esc(ac.l)} · ${esc(ac.d)}</div></td>
       <td><a href="${MC_ERP}#/purchase-order/edit/${esc(it.oc_id)}" target="_blank" rel="noopener" title="Abrir a OC no Mais Controle">${esc(it.numero||"—")}</a></td>
-      <td>${it.solicitacao_em?br(it.solicitacao_em)+`<div class="quem">data da solicitação${it.solicitacao_numero?" nº "+esc(it.solicitacao_numero):""}</div>`:"—"}</td>
+      <td>${it.solicitacao_em?br(it.solicitacao_em)+atrasoSol+`<div class="quem">data da solicitação${it.solicitacao_numero?" nº "+esc(it.solicitacao_numero):""}</div>`:"—"}</td>
       <td>${br(it.criada_em)}${atraso}</td><td>${esc(it.eng)}</td>
       <td>${botoesOc(it,OCS.pode)}</td><td>${chipOcRobo(it)}</td></tr>`;
   }).join("");
