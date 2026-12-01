@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T14:56:23.366174+00:00",
+ "updated_at": "2026-12-01T14:57:22.205326+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8355,10 +8355,10 @@
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": "2026-11-13",
-   "reparos_pre_vistoria": "NÃO",
+   "reparos_pre_vistoria": "SIM",
    "conferencia": null,
    "obs_conferencia": "▸ 04/11/2026 15:29 · Caio Araujo\nVerificação será na sexta 06/11",
-   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":14,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-09\"},\"r\":{},\"em\":\"2026-11-09T16:42:01.332Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":14,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-09\"},\"r\":{\"ini\":\"2026-11-13\",\"acc\":18,\"ret\":\"2026-11-13\",\"trav\":\"2026-12-01\"},\"em\":\"2026-12-01T14:56:41.973Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
    "vist_prestador": 1,
