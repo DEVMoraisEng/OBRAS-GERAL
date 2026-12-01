@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T14:57:22.205326+00:00",
+ "updated_at": "2026-12-01T15:00:54.181453+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8795,10 +8795,10 @@
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": "2026-12-01",
-   "reparos_pre_vistoria": "SIM",
+   "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": "▸ 04/11/2026 15:29 · Caio Araujo\nvistoria será realizada na sexta 06/11",
-   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":22,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-17\"},\"r\":{\"ini\":\"2026-12-01\",\"acc\":0,\"ret\":\"2026-12-01\",\"trav\":\"2026-12-01\"},\"em\":\"2026-12-01T14:55:47.671Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":22,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-17\"},\"r\":{\"ini\":\"2026-12-01\",\"acc\":0,\"ret\":\"2026-12-01\",\"trav\":null},\"em\":\"2026-12-01T15:00:45.966Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
    "vist_prestador": 1,
