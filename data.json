@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T18:55:11.404020+00:00",
+ "updated_at": "2026-12-01T18:56:58.046882+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -10792,13 +10792,13 @@
    "eng": "Isaac Natan",
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
-   "casa_apta_vistoria": "EXECUTANDO REPAROS",
+   "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-11-24\",\"acc\":0,\"ret\":\"2026-11-24\",\"trav\":null},\"r\":{},\"em\":\"2026-11-25T18:02:27.989Z\",\"por\":\"Isaac Natan\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-11-24\",\"acc\":7,\"ret\":\"2026-11-24\",\"trav\":\"2026-12-01\"},\"r\":{},\"em\":\"2026-12-01T18:55:47.603Z\",\"por\":\"Isaac Natan\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
