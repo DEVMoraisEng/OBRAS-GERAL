@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T15:00:54.181453+00:00",
+ "updated_at": "2026-12-01T15:01:41.203479+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8000,7 +8000,7 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-11-25\",\"acc\":6,\"ret\":\"2026-11-25\",\"trav\":\"2026-12-01\"},\"r\":{},\"em\":\"2026-12-01T13:04:43.189Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
-   "vist_completo": 0,
+   "vist_completo": 1,
    "vist_prestador": 0,
    "apta_desde": "2026-11-25"
   },
