@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T13:41:56.183137+00:00",
+ "updated_at": "2026-12-02T14:41:57.610155+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -760,7 +760,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d38079ae5ac3d0f0706cd2",
@@ -800,7 +800,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d380f5bb08fd886637d5d9",
@@ -880,7 +880,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d380cfb097f3846dd29537",
@@ -920,7 +920,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d38078b50bf35ee6dc1090",
@@ -960,7 +960,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d380ef86cef0d8063e08ec",
@@ -1000,7 +1000,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d3804a85accbfe284124fc",
@@ -1040,7 +1040,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d38065967ae84716ab6dd7",
@@ -1080,7 +1080,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d3800586e3e81fc500787a",
@@ -1120,7 +1120,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d380d6bd74d3aabda11da4",
@@ -1360,7 +1360,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3c2c5ab532d380068d53ec5146a3ba3b",
@@ -1440,7 +1440,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3c2c5ab532d380ba9041e78034d35262",
@@ -1480,7 +1480,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3c2c5ab532d3804699affda8c1e62b2c",
@@ -1520,7 +1520,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3c2c5ab532d380ffa15cecdce4fffc0f",
@@ -1560,7 +1560,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": "2026-12-02T11:40:00.000-03:00"
   },
   {
    "id": "3c2c5ab532d380c482b6d3e585ce5d08",
@@ -1600,7 +1600,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-26T11:43:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3abc5ab532d3804cab18f4f288e531f3",
@@ -12171,18 +12171,18 @@
    "data_venda": "2026-07-23",
    "eng": "Isaac Natan",
    "entregou_casa": "NÃO",
-   "processo_conforme": "NÃO",
+   "processo_conforme": "SIM",
    "casa_apta_vistoria": "NÃO",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": null,
+   "contador": "{\"a\":{\"ini\":\"2026-07-23\",\"acc\":0,\"ret\":\"2026-07-23\",\"trav\":null},\"r\":{},\"em\":\"2026-12-02T14:41:24.811Z\",\"por\":\"sistema\",\"origem\":\"venda\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
-   "apta_desde": null
+   "apta_desde": "2026-12-02"
   },
   {
    "id": "33cc5ab532d3807bbc10c3d1fbf21f33",
