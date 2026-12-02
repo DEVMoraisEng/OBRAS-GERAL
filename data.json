@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T15:14:32.924449+00:00",
+ "updated_at": "2026-12-02T15:30:04.085997+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -1840,7 +1840,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-11-30T18:12:00.000-03:00"
+   "modelo3d": "2026-12-02T12:27:00.000-03:00"
   },
   {
    "id": "390c5ab532d38061b788c6d110793b9a",
@@ -12178,7 +12178,7 @@
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-07-23\",\"acc\":0,\"ret\":\"2026-07-23\",\"trav\":null},\"r\":{},\"em\":\"2026-12-02T14:41:24.811Z\",\"por\":\"sistema\",\"origem\":\"venda\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":0,\"ret\":\"2026-12-02\",\"trav\":null},\"r\":{},\"em\":\"2026-12-02T15:29:29.554Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
