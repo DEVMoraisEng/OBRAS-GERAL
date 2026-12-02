@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T21:12:03.006334+00:00",
+ "updated_at": "2026-12-02T23:00:51.762079+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -1200,7 +1200,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d380cfb097f3846dd29537",
@@ -1240,7 +1240,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": "2026-12-02T19:16:00.000-03:00"
   },
   {
    "id": "3cfc5ab532d38078b50bf35ee6dc1090",
@@ -1280,7 +1280,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d380ef86cef0d8063e08ec",
@@ -1320,7 +1320,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d3804a85accbfe284124fc",
@@ -1360,7 +1360,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d38065967ae84716ab6dd7",
@@ -1400,7 +1400,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d3800586e3e81fc500787a",
@@ -1440,7 +1440,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3cfc5ab532d380d6bd74d3aabda11da4",
@@ -1760,7 +1760,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3c2c5ab532d380ba9041e78034d35262",
@@ -1880,7 +1880,7 @@
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
-   "modelo3d": "2026-12-02T17:47:00.000-03:00"
+   "modelo3d": null
   },
   {
    "id": "3c2c5ab532d380c482b6d3e585ce5d08",
