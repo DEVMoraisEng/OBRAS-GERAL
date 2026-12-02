@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T18:27:33.733670+00:00",
+ "updated_at": "2026-12-02T19:00:47.863242+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -3316,7 +3316,7 @@
    "incorporacao_finalizada": "INEXISTE",
    "ret_armazenado": "INEXISTE",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
