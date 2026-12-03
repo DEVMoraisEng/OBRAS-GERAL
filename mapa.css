@@ -420,3 +420,11 @@ a.bt{text-decoration:none;display:inline-block}
 @media(max-width:640px){ .sol-itens{min-width:0;max-width:none} }
 /* 19/11: conferência de celular — filtros e o SIM com alvo de toque de 44 px e fonte de 16 px (o iPhone não dá zoom) */
 @media(max-width:640px){ .med-barra .en-sel select{min-height:44px;font-size:16px} .oc-bts .oc-sim{min-height:44px;min-width:64px;font-size:15px} }
+/* 03/12/26: card do proprietário (logo abaixo do STATUS DA OBRA) */
+.prop-card{border:1.5px solid var(--border2,#d0e4ec);border-radius:12px;padding:4px 12px 12px;margin-top:12px;background:var(--sup,#fff)}
+.prop-card .p-sec{margin-top:8px}
+.prop-dono+.prop-dono{border-top:1px dashed var(--border2,#d0e4ec);margin-top:10px;padding-top:8px}
+.prop-dono .grade+.grade{margin-top:8px}
+.prop-sub{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--text3);margin:12px 0 6px}
+.prop-card .quem{margin-top:6px}
+@media (max-width:420px){ .prop-card .grade{grid-template-columns:minmax(0,1fr)} }

@@ -79,6 +79,54 @@ async function api(payload,ms){
     }
   } finally{ clearTimeout(tm); }
 }
+/* 03/12/26: leitura pela implantação de LEITURA do portal (mesma do app.js) — hoje só o card do proprietário */
+const API_LEITURA="https://script.google.com/macros/s/AKfycbwvMnVHZd7y5k-GP8_Dg9zkWyD2fqqH8UI4gaXsQ0iJnm9QNSsyyUhODFMyMW6BfAk/exec";
+async function apiLeitura(payload,ms){
+  if(!S||!S.token) return {ok:false,erro:"SEM_LOGIN"};
+  const ctrl=new AbortController(), tm=setTimeout(()=>ctrl.abort(),ms||45000);
+  try{ const r=await fetch(API_LEITURA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({token:S.token},payload)),signal:ctrl.signal});
+    return JSON.parse(await r.text()); }
+  catch(e){ return {ok:false,erro:navigator.onLine?"sem resposta":"sem internet"}; }
+  finally{ clearTimeout(tm); }
+}
+/* 03/12/26 (dono, PDF CORREÇÕES PORTAL — Mapa de Obras 3): card logo abaixo do STATUS DA OBRA com proprietário,
+   proprietário real, documentos do cadastro e conta bancária. Dado sensível: vem do Apps Script (obraProprietario),
+   só com login — não está no data.json. Guarda no aparelho só durante a sessão da página. */
+const PROP={};
+function propCardHtml(d){
+  if(!d||!d.obra_id) return "";
+  return `<div class="prop-card" id="prop-${esc(d.obra_id)}"><div class="p-sec">Proprietário e documentos</div><div class="prop-in">${propInHtml(d)}</div></div>`;
+}
+function propInHtml(d){
+  const r=PROP[d.obra_id], it=(k,v,cheio)=>`<div class="campo${cheio?" cheio":""}"><label>${esc(k)}</label><div class="v ${v?"":"vz"}">${v?esc(v):"—"}</div></div>`;
+  if(!S||!S.token) return `<div class="grade">${it("Proprietário",d.proprietario,true)}</div><div class="quem"><a href="${PORTAL}login.html">entre no portal</a> para ver os documentos e a conta</div>`;
+  if(!r||r.carregando) return `<div class="grade">${it("Proprietário",d.proprietario,true)}</div><div class="quem"><span class="load"></span> carregando os documentos…</div>`;
+  if(!r.ok) return `<div class="grade">${it("Proprietário",d.proprietario,true)}</div><div class="quem">⚠ ${r.erro==="SEM_PERMISSAO"?"só quem tem acesso a OBRAS ou DOCUMENTOS vê os documentos":"não consegui ler o cadastro ("+esc(r.erro||"erro")+")"} · <a href="#" onclick="MapaObras.prop('${esc(d.obra_id)}',true);return false">tentar de novo</a></div>`;
+  let h="";
+  (r.donos||[]).forEach(o=>{
+    h+=`<div class="prop-dono"><div class="grade">${it(o.papel,o.nome,true)}</div>`;
+    if(o.mesmo) h+=`<div class="quem">Mesmo cadastro do proprietário.</div>`;
+    else if(!o.cadastro) h+=`<div class="quem">⚠ “${esc(o.nome||"")}” não está no CADASTRO DE PROPRIETÁRIOS do Notion.</div>`;
+    else{
+      h+=`<div class="grade">${(o.cadastro.documentos||[]).map(x=>it(x.rotulo,x.valor,/ENDERE|E-MAIL/i.test(x.rotulo))).join("")}</div>`;
+      if((o.cadastro.conta||[]).length) h+=`<div class="prop-sub">Conta bancária do cadastro</div><div class="grade">${o.cadastro.conta.map(x=>it(x.rotulo,x.valor)).join("")}</div>`;
+    }
+    h+=`</div>`;
+  });
+  h+=`<div class="prop-sub">Conta bancária da obra</div><div class="grade">${it("Conta",r.contaObra,true)}</div>`;
+  return h;
+}
+async function carregarProp(obraId,forcar){
+  if(!obraId||!S||!S.token) return;
+  if(!forcar&&PROP[obraId]&&(PROP[obraId].ok||PROP[obraId].carregando)) return pintarProp(obraId);
+  PROP[obraId]={carregando:true}; pintarProp(obraId);
+  const r=await apiLeitura({action:"obraProprietario",obraId},45000);
+  PROP[obraId]=r||{ok:false,erro:"sem resposta"}; pintarProp(obraId);
+}
+function pintarProp(obraId){
+  const el=document.getElementById("prop-"+obraId); if(!el) return;
+  const d=DOCS.find(x=>x.obra_id===obraId); if(d) el.querySelector(".prop-in").innerHTML=propInHtml(d);
+}
 const TRANSIT=["BACKEND_OCUPADO","BACKEND_SEM_CONFIG"];
 /* grava: guarda na fila ANTES de enviar e só tira quando o servidor responde.
    05/11/26 — antes o pedido só ia para a fila depois de FALHAR: enquanto
@@ -547,6 +595,7 @@ function abrir(ref,semRolar){
     <div class="p-corpo">
       <div class="destaque"><div class="p-sec">Status da obra ${edInfo}</div>
         <div class="grade">${EDIT.map(f=>campoEdit(d,f)).join("")}</div>${prazo}${aviso}</div>
+      ${propCardHtml(d)}
       <div class="p-sec">Obra</div>
       <div class="grade">
         <div class="campo cheio"><label>Proprietário</label><div class="v ${d.proprietario?"":"vz"}">${esc(d.proprietario||"—")}</div></div>
@@ -564,6 +613,7 @@ function abrir(ref,semRolar){
     </div>`;
   if(!semRolar&&window.innerWidth<1100) p.scrollIntoView({behavior:"smooth",block:"start"});
   history.replaceState(null,"","#"+encodeURIComponent(ref));
+  if(d.obra_id) carregarProp(d.obra_id);
 }
 async function salvarCampo(pageId,k,valor){
   const d=DOCS.find(x=>x.id===pageId); if(!d) return;
@@ -882,7 +932,12 @@ function pintarMedFora(box,docs,idx){
  * Sem internet a resposta vai para a fila e sobe sozinha.
  * ===================================================================== */
 const K_OCS="og_ocs_v1";
-let OCS=lsGet(K_OCS,null), OC_ENG=lsGet("og_oc_eng",""), OC_VER_FEITAS=false, OC_FORN=lsGet("og_oc_forn","");
+let OCS=lsGet(K_OCS,null), OC_ENG=lsGet("og_oc_eng",""), OC_VER_FEITAS=false, OC_FORN=lsGet("og_oc_forn",""), OC_FAPROV=lsGet("og_oc_aprov","sem");
+/* 03/12/26 (dono, PDF CORREÇÕES PORTAL): OC já APROVADA no Mais Controle não precisa mais ficar na lista — filtro
+   "Aprovação": Sem aprovação (padrão) · Aprovadas (com a data da aprovação) · Todas. A Rocha / VIDRO ALVES aprovada
+   SEM o SIM ainda conta como "sem aprovação": o robô volta ela para "Aguardando aprovação" até o engenheiro confirmar. */
+const ocAprovada=it=>String(it.aprovacao_mc||"").toUpperCase()==="APPROVED"&&!(it.acao==="APROVAR"&&it.resposta!=="SIM"&&!ocFeita(it));
+const dtHora=v=>v?new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
 /* 17/11: na Rocha / VIDRO ALVES o que o engenheiro confere é a INSTALAÇÃO (não a entrega) */
 const OC_ACAO={APROVAR:{l:"instalação",d:"SIM aprova a OC no Mais Controle"},
                PARCELA:{l:"serviço",d:"SIM passa a 2ª parcela para o próximo dia útil"}};
@@ -912,6 +967,7 @@ function chipAprovMc(it){
   /* 17/11 (dono): a Rocha / VIDRO ALVES aprovada e sem lançamento ainda não voltou — mostra para onde ela vai */
   if(it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR") return `<span class="chip" style="background:#d9922b">⏳ vai para Aguardando aprovação</span><div class="quem">hoje está Aprovado no MC — o robô ajusta na próxima rodada</div>`;
   const a=OC_APROV[String(it.aprovacao_mc||"").toUpperCase()]; if(!a) return "";
+  if(it.aprovacao_mc==="APPROVED"&&it.aprovado_em) return `<span class="chip" style="background:${a[1]}">${a[0]}</span><div class="quem">aprovada em ${esc(dtHora(it.aprovado_em))}</div>`;
   const dica=it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?' title="Sem lançamento: o robô volta para Aguardando aprovação até o SIM"':"";
   return `<span class="chip" style="background:${a[1]}"${dica}>${a[0]}</span>`+(it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?`<div class="quem">o robô volta para “Aguardando aprovação”</div>`:""); }
 function chipOcRobo(it){
@@ -926,14 +982,14 @@ function chipOcRobo(it){
    a OC fica esperando. SIM por engano: "desfazer" (até o robô fazer no MC) manda NAO, que volta a esperar. */
 function botoesOc(it,pode){
   const r=it.resposta==="SIM"?"SIM":"", trava=ocFeita(it)||!pode;
-  if(trava) return r?tagResp(r)+(it.respondido_por?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:""):`<span class="quem">${pode?"":"só engenheiros (OBRAS / DOCUMENTOS)"}</span>`;
-  if(r==="SIM") return `<div class="oc-bts"><span class="chip" style="background:#27a35e">✓ SIM</span>`+
+  if(trava) return r?tagResp(r,it)+(it.respondido_por?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:""):`<span class="quem">${pode?"":"só engenheiros (OBRAS / DOCUMENTOS)"}</span>`;
+  if(r==="SIM") return `<div class="oc-bts"><span class="chip" style="background:#27a35e" title="Data em que o engenheiro marcou SIM">✓ SIM${it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`+
     `<a href="#" class="oc-desf" onclick="MapaObras.ocResp('${esc(it.oc_id)}','NAO');return false" title="Marquei SIM por engano">desfazer</a></div>`+
     (it.respondido_por?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:"");
   return `<div class="oc-bts"><button type="button" class="bt bt-mini oc-sim" onclick="MapaObras.ocResp('${esc(it.oc_id)}','SIM')" title="${it.acao==="PARCELA"?"O serviço foi finalizado":"A instalação foi concluída"}">SIM</button></div>`+
     (it.respondido_por&&it.resposta!=="NAO"?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:"");
 }
-function tagResp(r){ return r==="SIM"?`<span class="chip" style="background:#27a35e">SIM</span>`:"—"; }
+function tagResp(r,it){ return r==="SIM"?`<span class="chip" style="background:#27a35e">SIM${it&&it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`:"—"; }
 function pintarOcs(){
   const box=$("oc"); if(!box) return;
   const nEl=$("oc-n");
@@ -947,12 +1003,15 @@ function pintarOcs(){
   /* 19/11 (dono): filtro de fornecedor (o número da aba continua contando todos os fornecedores do engenheiro) */
   const forns={}; doEngTodos.forEach(x=>{ const f=x.fornecedor||"—"; forns[f]=(forns[f]||0)+1; });
   const forn=OC_FORN&&forns[OC_FORN]?OC_FORN:"";
-  const doEng=doEngTodos.filter(x=>!forn||(x.fornecedor||"—")===forn);
+  const doEngForn=doEngTodos.filter(x=>!forn||(x.fornecedor||"—")===forn);
+  const nAprov=doEngForn.filter(ocAprovada).length;
+  const doEng=doEngForn.filter(x=>OC_FAPROV==="todas"||(OC_FAPROV==="aprov"?ocAprovada(x):!ocAprovada(x)));
   const abertas=doEng.filter(x=>!ocFeita(x)), feitas=doEng.filter(ocFeita);
   const vis=OC_VER_FEITAS?doEng:abertas;
-  if(nEl){ const n=todas.filter(x=>bateEng(x,eng)&&ocEsperaEng(x)).length; nEl.textContent=n; nEl.classList.toggle("alerta",n>0); }
+  if(nEl){ const n=todas.filter(x=>bateEng(x,eng)&&ocEsperaEng(x)&&!ocAprovada(x)).length; nEl.textContent=n; nEl.classList.toggle("alerta",n>0); }
   const engs=comEng(engsDe(todas),eng);
   const barra=`<div class="med-barra"><label class="en-sel">👷 Engenheiro <select onchange="MapaObras.ocEng(this.value)"><option value="">Todos (${todas.length})</option>${engs.map(x=>`<option value="${esc(x.e)}" ${x.e===eng?"selected":""}>${esc(x.e)} (${x.n})</option>`).join("")}</select></label>
+    <label class="en-sel">✅ Aprovação <select onchange="MapaObras.ocAprov(this.value)"><option value="sem" ${OC_FAPROV==="sem"?"selected":""}>Sem aprovação</option><option value="aprov" ${OC_FAPROV==="aprov"?"selected":""}>Aprovadas no MC (${nAprov})</option><option value="todas" ${OC_FAPROV==="todas"?"selected":""}>Todas</option></select></label>
     <label class="en-sel">🏭 Fornecedor <select onchange="MapaObras.ocForn(this.value)"><option value="">Todos (${doEngTodos.length})</option>${Object.keys(forns).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(f=>`<option value="${esc(f)}" ${f===forn?"selected":""}>${esc(f)} (${forns[f]})</option>`).join("")}</select></label>
     <span class="quem">Linha vermelha = <b>NF anexada</b> na OC. O pagamento só sai depois do <b>SIM</b>. Marque <b>SIM</b> quando terminar. Rocha Mármores / VIDRO ALVES: instalação concluída → o SIM aprova a OC · Serralheria do Fabio / Ideia Calhas e Rufos: serviço finalizado → o SIM passa a 2ª parcela para o próximo dia útil.</span></div>`;
   const hoje=hojeISO();
@@ -978,7 +1037,7 @@ function pintarOcs(){
   const lnk=feitas.length?` · <a href="#" onclick="MapaObras.ocFeitas();return false" style="color:var(--text2);font-weight:600">${OC_VER_FEITAS?"ocultar as feitas":"mostrar as feitas (30 dias)"}</a>`:"";
   box.innerHTML=barra+(OCS.aviso?`<div class="vazio" style="border:0">${esc(OCS.aviso)}</div>`:"")+
     (vis.length?`<div class="oc-tab"><table><thead><tr><th>Obra</th><th>Fornecedor</th><th>Nº OC</th><th>Data da solicitação</th><th>Criação da OC</th><th>Engenheiro</th><th>Instalado / finalizado?</th><th>Mais Controle</th></tr></thead><tbody>${corpo}</tbody></table></div>`
-      :`<div class="vazio" style="border:0">✅ Nenhuma compra esperando conferência${eng?" para "+esc(eng):""}${forn?" de "+esc(forn):""}.</div>`)+
+      :`<div class="vazio" style="border:0">${OC_FAPROV==="aprov"?"Nenhuma OC aprovada no Mais Controle":"✅ Nenhuma compra esperando conferência"}${eng?" para "+esc(eng):""}${forn?" de "+esc(forn):""}.</div>`)+
     `<div style="padding:8px 12px;font-size:12px;color:var(--text3);border-top:1px solid var(--border2)">${abertas.filter(ocEsperaEng).length} esperando o engenheiro${nNf?` · <b style="color:#c0392b">${nNf} com NF anexada</b>`:""} · ${abertas.filter(x=>!ocEsperaEng(x)).length} com SIM esperando o robô · ${feitas.length} feita${feitas.length===1?"":"s"} no MC${lnk}${OCS.em?" · "+(navigator.onLine?"":"<b>offline</b> — ")+"lista de "+new Date(OCS.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`;
 }
 async function responderOc(id,resp){
@@ -1644,6 +1703,8 @@ window.MapaObras={
   /* 16/11: conferência de compras (OC) */
   ocResp:responderOc, ocEng:e=>{ OC_ENG=e; lsSet("og_oc_eng",e); engManual(); pintarOcs(); }, ocFeitas:()=>{ OC_VER_FEITAS=!OC_VER_FEITAS; pintarOcs(); },
   ocForn:f=>{ OC_FORN=f; lsSet("og_oc_forn",f); pintarOcs(); },
+  prop:(id,f)=>carregarProp(id,f),
+  ocAprov:v=>{ OC_FAPROV=v||"sem"; lsSet("og_oc_aprov",OC_FAPROV); pintarOcs(); },
   solEng:e=>{ SOL_ENG=e; lsSet("og_sol_eng",e); engManual(); pintarSols(); }, solCat:c=>{ SOL_CAT=c; lsSet("og_sol_cat",c); pintarSols(); },
   /* 16/10: observações, formulário de vistoria, documentos e mapa de casas */
   obs, salvarObs, fecharJanela, vistoria:abrirVistoria, reparos:abrirReparos, docs:docsCasa, modoMapa,
