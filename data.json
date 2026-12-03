@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T19:27:58.613588+00:00",
+ "updated_at": "2026-12-03T19:37:47.312000+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -2696,7 +2696,7 @@
    "previsao_inicio_obra": "2026-10-30",
    "obra_iniciada": "SIM",
    "obra_finalizada": "NÃO",
-   "data_inicio_obra": "2026-11-17",
+   "data_inicio_obra": "2026-11-25",
    "data_termino_obra": null,
    "agendou_habite_se": "NÃO",
    "aprovou_habite_se": "NÃO",
@@ -9895,10 +9895,10 @@
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": "2026-11-13",
-   "reparos_pre_vistoria": "NÃO",
+   "reparos_pre_vistoria": "SIM",
    "conferencia": null,
    "obs_conferencia": "▸ 04/11/2026 15:29 · Caio Araujo\nSolicitado atualização.",
-   "contador": "{\"a\":{\"ini\":\"2026-10-22\",\"acc\":14,\"ret\":\"2026-10-22\",\"trav\":\"2026-11-05\"},\"r\":{},\"em\":\"2026-11-05T20:50:52.211Z\",\"por\":\"João Vítor Cabral\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-10-22\",\"acc\":14,\"ret\":\"2026-10-22\",\"trav\":\"2026-11-05\"},\"r\":{\"ini\":\"2026-11-13\",\"acc\":20,\"ret\":\"2026-11-13\",\"trav\":\"2026-12-03\"},\"em\":\"2026-12-03T19:28:01.314Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
    "vist_prestador": 1,
