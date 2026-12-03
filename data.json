@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T17:40:19.619063+00:00",
+ "updated_at": "2026-12-03T17:58:25.234112+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14372,9 +14372,9 @@
    "eng": "Guilherme Gouveia",
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
-   "casa_apta_vistoria": "NÃO",
-   "agendou_pre_vistoria": "NÃO",
-   "data_pre_vistoria": null,
+   "casa_apta_vistoria": "SIM",
+   "agendou_pre_vistoria": "SIM",
+   "data_pre_vistoria": "2026-12-04",
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
@@ -16437,7 +16437,9 @@
     "2026-05-27",
     "TARDE"
    ],
-   "pv": {}
+   "pv": {
+    "1": "2026-12-04"
+   }
   },
   "A3": {
    "status": "acima_prazo",
@@ -16476,6 +16478,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-03T17:58:25.234112+00:00",
+   "ref": "A4",
+   "endereco": "ATALANTA QD 01 LT 24",
+   "setor": "ACROPOLE",
+   "tipo": "pre_vistoria",
+   "casa": "1",
+   "data_pv": "2026-12-04"
+  },
   {
    "em": "2026-12-01T13:05:15.749869+00:00",
    "ref": "TC 53",
