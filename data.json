@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T00:02:05.761141+00:00",
+ "updated_at": "2026-12-04T03:00:44.047628+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14877,7 +14877,7 @@
   },
   "RV 7": {
    "status": "habite_concluido",
-   "prazo": null,
+   "prazo": "a",
    "endereco": "RR 01 QD 01 LT 08",
    "setor": "RAVENA",
    "habite": [
@@ -14888,7 +14888,7 @@
   },
   "RV 8": {
    "status": "habite_concluido",
-   "prazo": null,
+   "prazo": "a",
    "endereco": "RR 01 QD 01 LT 09",
    "setor": "RAVENA",
    "habite": [
@@ -16478,6 +16478,22 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-04T03:00:44.047628+00:00",
+   "ref": "RV 7",
+   "endereco": "RR 01 QD 01 LT 08",
+   "setor": "RAVENA",
+   "tipo": "prazo",
+   "para": "a"
+  },
+  {
+   "em": "2026-12-04T03:00:44.047628+00:00",
+   "ref": "RV 8",
+   "endereco": "RR 01 QD 01 LT 09",
+   "setor": "RAVENA",
+   "tipo": "prazo",
+   "para": "a"
+  },
   {
    "em": "2026-12-03T19:41:47.768148+00:00",
    "ref": "SV 1",
