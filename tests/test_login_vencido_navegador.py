@@ -163,5 +163,7 @@ def test_dado_com_login_vencido_avisa_e_nao_mexe_na_fila(mundo, pagina):
 
 def test_pagina_nova_aparece_logo_depois_de_publicar_apesar_do_cache_http_de_10_minutos(mundo, pagina):
     mundo.v2 = True                                                        # publicou a versão 2
-    pagina.goto(mundo.base + PAGINA)
+    pagina.evaluate("p => { const a = document.createElement('a'); a.id = 'ir-nova'; a.href = p; a.textContent = 'ir'; document.body.appendChild(a); }", PAGINA)
+    with pagina.expect_navigation():
+        pagina.click("#ir-nova")                                           # navegação por clique, como a pessoa faz
     assert "VERSAO-2" in pagina.content()
