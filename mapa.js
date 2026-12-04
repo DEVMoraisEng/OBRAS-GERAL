@@ -23,7 +23,7 @@
 (function(){
 "use strict";
 const API_ESCRITA="https://script.google.com/macros/s/AKfycbyoEOQfmuuN_jG817TeDK_aVMv6BiD6WFv61ZkgulUQBgYfxxyYPttzv1AMH2PcmZ31Jw/exec";
-const PORTAL="https://devmoraiseng.github.io/PORTAL-MORAIS/";
+const PORTAL="/PORTAL-MORAIS/";
 const K_SESSAO="morais_sessao", K_TEMA="morais_tema", K_DADOS="og_dados_v1", K_EDITS="og_edits_v1", K_FILA="og_fila_v1", K_BOOT="og_boot_v2";   // 04/11/26: v2 traz podeObs (Pós Obra/Caio preenchem Conferência Caio e Observações)
 const PRAZO_ALERTA=150, PRAZO_ESTOURO=180;
 const INDICE=window.PAGINA==="indice";
