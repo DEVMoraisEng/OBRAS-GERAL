@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T17:26:56.696011+00:00",
+ "updated_at": "2026-12-04T17:38:42.514529+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14400,8 +14400,8 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-12-01\",\"acc\":0,\"ret\":\"2026-12-01\",\"trav\":null},\"r\":{},\"em\":\"2026-12-01T09:11:37.323Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
    "data_entrega": null,
-   "vist_completo": 0,
-   "vist_prestador": 0,
+   "vist_completo": 1,
+   "vist_prestador": 1,
    "apta_desde": "2026-12-01"
   },
   {
