@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T18:27:04.490242+00:00",
+ "updated_at": "2026-12-04T18:42:04.029207+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -2472,7 +2472,7 @@
    "contrato_mestre": "SIM",
    "contrato_investidor": "SIM",
    "taxas_alvara_pagas": "SIM",
-   "projeto_aprovado": "NÃO",
+   "projeto_aprovado": "SIM",
    "incorporacao_finalizada": "NÃO",
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "SIM",
@@ -2876,7 +2876,7 @@
    "incorporacao_finalizada": "SIM",
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
@@ -6876,7 +6876,7 @@
    "incorporacao_finalizada": "SIM",
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
@@ -7036,7 +7036,7 @@
    "incorporacao_finalizada": "SIM",
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
