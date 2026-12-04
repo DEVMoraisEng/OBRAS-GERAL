@@ -1805,3 +1805,24 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.addEventListener("online",()=>{ if(window.Vistoria) Vistoria.sincronizar({api,toast,sessao:S,boot:BOOT}); });
 });
 })();
+/* 04/12/2026 (nuvem) — LOGIN DO ACESSO VENCIDO (sessão de 7 dias do Cloudflare Access). Os dados e as páginas que
+   chegam por redirecionamento de login NÃO são tratados como "sem internet": a pessoa é avisada, o que está guardado
+   neste aparelho (fila de envio, rascunhos) não é tocado, e o botão leva ao login (volta para esta tela). */
+function avisoLoginVencido(){
+  try{
+    if(document.getElementById("aviso-login-vencido")) return;
+    const d=document.createElement("div");
+    d.id="aviso-login-vencido"; d.setAttribute("role","alert");
+    d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483000;background:#b3261e;color:#fff;padding:12px 16px;font:600 15px/1.4 system-ui,sans-serif;text-align:center";
+    d.textContent="Seu acesso venceu. O que ainda não foi enviado continua guardado neste aparelho. ";
+    const b=document.createElement("button");
+    b.type="button"; b.textContent="Entrar de novo";
+    b.style.cssText="margin-left:8px;min-height:44px;padding:0 16px;font:700 15px system-ui,sans-serif;border:0;border-radius:8px;background:#fff;color:#b3261e";
+    b.onclick=function(){ location.reload(); };
+    d.appendChild(b);
+    (document.body||document.documentElement).appendChild(d);
+  }catch(e){}
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message", function(ev){ if(ev.data && ev.data.loginVencido) avisoLoginVencido(); });
+}
