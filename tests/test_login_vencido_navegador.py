@@ -96,11 +96,11 @@ def mundo():
 def pagina(mundo):
     with sync_api.sync_playwright() as p:
         try:
-            nav = p.chromium.launch()
+            # sem ctx.route: a interceptação do playwright DESLIGA o cache HTTP e esconderia o defeito do max-age
+            nav = p.chromium.launch(args=["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost"])
         except Exception as e:  # noqa: BLE001
             pytest.skip("Chromium do playwright não está instalado: %s" % str(e)[:80])
         ctx = nav.new_context(service_workers="allow")
-        ctx.route("**/*", lambda r: r.continue_() if urlsplit(r.request.url).hostname in ("127.0.0.1", "localhost") else r.abort())
         if INIT:
             ctx.add_init_script(INIT)
         pg = ctx.new_page()
