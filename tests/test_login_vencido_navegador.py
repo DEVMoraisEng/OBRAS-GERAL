@@ -29,6 +29,7 @@ LOGIN_HTML = b"<html><head><title>Cloudflare Access login</title></head><body>EN
 class Mundo:
     def __init__(self):
         self.expirado = False
+        self.v2 = False
         self.pedidos_login = 0
         mundo = self
 
@@ -63,9 +64,11 @@ class Mundo:
                     self.end_headers()
                     return
                 corpo = f.read_bytes()
+                if mundo.v2 and f.suffix == ".html":
+                    corpo = corpo.replace(b"</body>", b"<i>VERSAO-2</i></body>")
                 self.send_response(200)
                 self.send_header("Content-Type", (mimetypes.guess_type(f.name)[0] or "application/octet-stream") + "; charset=utf-8")
-                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Cache-Control", "public, max-age=600")        # como o GitHub Pages: guardar por 10 minutos
                 self.end_headers()
                 self.wfile.write(corpo)
 
@@ -156,3 +159,9 @@ def test_dado_com_login_vencido_avisa_e_nao_mexe_na_fila(mundo, pagina):
     pagina.wait_for_selector("#aviso-login-vencido", state="visible", timeout=8000)
     assert "entrar" in pagina.inner_text("#aviso-login-vencido").lower()
     assert pagina.evaluate("k => localStorage.getItem(k)", FILA) == fila   # nada apagado nem marcado como enviado
+
+
+def test_pagina_nova_aparece_logo_depois_de_publicar_apesar_do_cache_http_de_10_minutos(mundo, pagina):
+    mundo.v2 = True                                                        # publicou a versão 2
+    pagina.goto(mundo.base + PAGINA)
+    assert "VERSAO-2" in pagina.content()
