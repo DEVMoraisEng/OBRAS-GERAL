@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T14:44:46.332590+00:00",
+ "updated_at": "2026-12-04T14:58:46.776707+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8737,8 +8737,8 @@
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": "CONFERIDO OK",
-   "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-07-30\",\"acc\":117,\"ret\":\"2026-07-30\",\"trav\":\"2026-11-24\"},\"r\":{},\"em\":\"2026-11-24T18:42:22.987Z\",\"por\":\"Caio Araujo\"}",
+   "obs_conferencia": "vamos fazer a limpeza na segunda. ",
+   "contador": "{\"a\":{\"ini\":\"2026-07-30\",\"acc\":117,\"ret\":\"2026-07-30\",\"trav\":\"2026-11-24\"},\"r\":{},\"em\":\"2026-12-04T14:46:05.751Z\",\"por\":\"Caio Araujo\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
