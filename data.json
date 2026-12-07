@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T16:11:59.851142+00:00",
+ "updated_at": "2026-12-07T17:33:11.934822+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14232,13 +14232,13 @@
    "eng": "Guilherme Gouveia",
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
-   "casa_apta_vistoria": "NÃO",
+   "casa_apta_vistoria": "EXECUTANDO REPAROS",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":0,\"ret\":\"2026-12-02\",\"trav\":null},\"r\":{},\"em\":\"2026-12-02T19:41:32.194Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":0,\"ret\":\"2026-12-02\",\"trav\":null},\"r\":{},\"em\":\"2026-12-07T17:32:38.229Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
