@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T15:28:08.336799+00:00",
+ "updated_at": "2026-12-07T15:57:05.264769+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8871,18 +8871,18 @@
    "data_venda": "2026-11-12",
    "eng": "João Marcos Vieira Cabral Menezes",
    "entregou_casa": "NÃO",
-   "processo_conforme": "NÃO",
+   "processo_conforme": "SIM",
    "casa_apta_vistoria": "NÃO",
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": null,
+   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":0,\"ret\":\"2026-12-07\",\"trav\":null},\"r\":{},\"em\":\"2026-12-07T15:56:36.270Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
-   "apta_desde": null
+   "apta_desde": "2026-12-07"
   },
   {
    "id": "35dc5ab532d380dfb953d45b2448e8ee",
@@ -12518,7 +12518,7 @@
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-08-06\",\"acc\":0,\"ret\":\"2026-08-06\",\"trav\":null},\"r\":{},\"em\":\"2026-12-07T15:26:26.671Z\",\"por\":\"sistema\",\"origem\":\"venda\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":0,\"ret\":\"2026-12-07\",\"trav\":null},\"r\":{},\"em\":\"2026-12-07T15:56:48.639Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
