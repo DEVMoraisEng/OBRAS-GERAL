@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T00:13:54.529351+00:00",
+ "updated_at": "2026-12-07T03:00:37.315359+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -15131,7 +15131,7 @@
   },
   "TC 55": {
    "status": "habite_concluido",
-   "prazo": null,
+   "prazo": "a",
    "endereco": "TB 01 QD 49 LT 40",
    "setor": "TERRABELA CERRADO",
    "habite": [
@@ -16498,6 +16498,14 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-07T03:00:37.315359+00:00",
+   "ref": "TC 55",
+   "endereco": "TB 01 QD 49 LT 40",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "prazo",
+   "para": "a"
+  },
   {
    "em": "2026-12-04T18:27:04.490242+00:00",
    "ref": "RV 4",
