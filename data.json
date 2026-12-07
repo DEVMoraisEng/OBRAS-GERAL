@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T11:16:37.374113+00:00",
+ "updated_at": "2026-12-07T12:28:24.948229+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -9353,12 +9353,12 @@
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
-   "agendou_pre_vistoria": "NÃO",
+   "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-11-18\",\"acc\":5,\"ret\":\"2026-11-18\",\"trav\":\"2026-11-23\"},\"r\":{},\"em\":\"2026-11-23T14:35:26.375Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-11-18\",\"acc\":5,\"ret\":\"2026-11-18\",\"trav\":\"2026-11-23\"},\"r\":{},\"em\":\"2026-12-07T12:27:56.119Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -15292,7 +15292,8 @@
     "MANHÃ"
    ],
    "pv": {
-    "2": "2026-11-13"
+    "2": "2026-11-13",
+    "1": ""
    }
   },
   "TC 41": {
@@ -16498,6 +16499,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-07T12:28:24.948229+00:00",
+   "ref": "TC 42",
+   "endereco": "TB 21 QD 51 LT 33",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "pre_vistoria",
+   "casa": "1",
+   "data_pv": ""
+  },
   {
    "em": "2026-12-07T03:00:37.315359+00:00",
    "ref": "TC 55",
