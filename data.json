@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T19:00:44.303037+00:00",
+ "updated_at": "2026-12-07T20:26:51.675250+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -3033,7 +3033,7 @@
    "contrato_investidor": "INEXISTE",
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "SIM",
-   "incorporacao_finalizada": "NÃO",
+   "incorporacao_finalizada": "SIM",
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
@@ -3113,7 +3113,7 @@
    "contrato_investidor": "INEXISTE",
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "SIM",
-   "incorporacao_finalizada": "NÃO",
+   "incorporacao_finalizada": "SIM",
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
@@ -3658,10 +3658,10 @@
    "obra_finalizada": "NÃO",
    "data_inicio_obra": "2026-09-21",
    "data_termino_obra": null,
-   "agendou_habite_se": "NÃO",
+   "agendou_habite_se": "SIM",
    "aprovou_habite_se": "NÃO",
-   "data_habite_se": null,
-   "turno_habite_se": null,
+   "data_habite_se": "2026-12-17",
+   "turno_habite_se": "MANHÃ",
    "escritura_assinada": "SIM",
    "itbi_pago": "SIM",
    "registro_pago": "SIM",
@@ -3674,7 +3674,7 @@
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "SIM",
    "incorporacao_finalizada": "INEXISTE",
-   "ret_armazenado": null,
+   "ret_armazenado": "INEXISTE",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
    "cno_cnd": "NÃO",
@@ -3714,7 +3714,7 @@
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "SIM",
    "incorporacao_finalizada": "INEXISTE",
-   "ret_armazenado": null,
+   "ret_armazenado": "INEXISTE",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
    "cno_cnd": "NÃO",
@@ -6419,7 +6419,7 @@
    "data_inicio_obra": "2026-07-27",
    "data_termino_obra": null,
    "agendou_habite_se": "SIM",
-   "aprovou_habite_se": "NÃO",
+   "aprovou_habite_se": "SIM",
    "data_habite_se": "2026-12-04",
    "turno_habite_se": "MANHÃ",
    "escritura_assinada": "SIM",
@@ -9360,7 +9360,7 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-11-18\",\"acc\":5,\"ret\":\"2026-11-18\",\"trav\":\"2026-11-23\"},\"r\":{},\"em\":\"2026-12-07T12:27:56.119Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
-   "vist_completo": 0,
+   "vist_completo": 1,
    "vist_prestador": 0,
    "apta_desde": "2026-11-18"
   },
@@ -15089,11 +15089,14 @@
    "pv": {}
   },
   "TC 59": {
-   "status": "em_andamento",
+   "status": "habite_agendado",
    "prazo": null,
    "endereco": "TB 21 QD 50 LT 34",
    "setor": "TERRABELA CERRADO",
-   "habite": null,
+   "habite": [
+    "2026-12-17",
+    "MANHÃ"
+   ],
    "pv": {}
   },
   "TC 58": {
@@ -15882,7 +15885,7 @@
    "pv": {}
   },
   "RV 2": {
-   "status": "habite_agendado",
+   "status": "habite_concluido",
    "prazo": null,
    "endereco": "RR 03 QD 02 LT 20",
    "setor": "RAVENA",
@@ -16499,6 +16502,33 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-07T20:26:51.675250+00:00",
+   "ref": "TC 59",
+   "endereco": "TB 21 QD 50 LT 34",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "status",
+   "de": "em_andamento",
+   "para": "habite_agendado"
+  },
+  {
+   "em": "2026-12-07T20:26:51.675250+00:00",
+   "ref": "TC 59",
+   "endereco": "TB 21 QD 50 LT 34",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "habite",
+   "data": "2026-12-17",
+   "turno": "MANHÃ"
+  },
+  {
+   "em": "2026-12-07T20:26:51.675250+00:00",
+   "ref": "RV 2",
+   "endereco": "RR 03 QD 02 LT 20",
+   "setor": "RAVENA",
+   "tipo": "status",
+   "de": "habite_agendado",
+   "para": "habite_concluido"
+  },
   {
    "em": "2026-12-07T12:28:24.948229+00:00",
    "ref": "TC 42",
