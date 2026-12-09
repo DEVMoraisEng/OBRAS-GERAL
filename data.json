@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T16:12:16.737878+00:00",
+ "updated_at": "2026-12-09T18:57:16.989731+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -22,7 +22,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "NÃO",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -62,7 +62,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "NÃO",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -102,7 +102,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "SIM",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -142,7 +142,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "NÃO",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -182,7 +182,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "NÃO",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -222,7 +222,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "SIM",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -262,7 +262,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "NÃO",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -302,7 +302,7 @@
    "aprovou_habite_se": null,
    "data_habite_se": null,
    "turno_habite_se": null,
-   "escritura_assinada": null,
+   "escritura_assinada": "SIM",
    "itbi_pago": null,
    "registro_pago": null,
    "projeto_feito": null,
@@ -2956,7 +2956,7 @@
    "incorporacao_finalizada": "SIM",
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "NÃO",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
@@ -6820,7 +6820,7 @@
    "data_termino_obra": null,
    "agendou_habite_se": "SIM",
    "aprovou_habite_se": "NÃO",
-   "data_habite_se": "2026-12-15",
+   "data_habite_se": "2026-12-21",
    "turno_habite_se": "MANHÃ",
    "escritura_assinada": "SIM",
    "itbi_pago": "SIM",
@@ -6996,7 +6996,7 @@
    "incorporacao_finalizada": "SIM",
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
-   "issqn": "NÃO",
+   "issqn": "SIM",
    "cno_cnd": "NÃO",
    "armazenou_habite": "SIM",
    "certidoes_matricula": "NÃO",
@@ -7358,7 +7358,7 @@
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
    "cno_cnd": "SIM",
-   "armazenou_habite": "NÃO",
+   "armazenou_habite": "SIM",
    "certidoes_matricula": "SIM",
    "modelo3d": null
   },
@@ -7398,7 +7398,7 @@
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
    "cno_cnd": "SIM",
-   "armazenou_habite": "NÃO",
+   "armazenou_habite": "SIM",
    "certidoes_matricula": "SIM",
    "modelo3d": null
   },
@@ -7438,7 +7438,7 @@
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
    "cno_cnd": "SIM",
-   "armazenou_habite": "NÃO",
+   "armazenou_habite": "SIM",
    "certidoes_matricula": "SIM",
    "modelo3d": null
   },
@@ -14439,7 +14439,7 @@
    "conferencia": null,
    "obs_conferencia": null,
    "contador": null,
-   "data_entrega": "2026-12-30",
+   "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
    "apta_desde": "2026-10-19"
@@ -16022,7 +16022,7 @@
    "endereco": "RPB 24 QD 26A LT 09",
    "setor": "PQ DOS BURITIS",
    "habite": [
-    "2026-12-15",
+    "2026-12-21",
     "MANHÃ"
    ],
    "pv": {}
@@ -16524,6 +16524,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-09T18:57:16.989731+00:00",
+   "ref": "BR 11",
+   "endereco": "RPB 24 QD 26A LT 09",
+   "setor": "PQ DOS BURITIS",
+   "tipo": "habite",
+   "data": "2026-12-21",
+   "turno": "MANHÃ"
+  },
   {
    "em": "2026-12-08T16:50:57.314788+00:00",
    "ref": "A9",
