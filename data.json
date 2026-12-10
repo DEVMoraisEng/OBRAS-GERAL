@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T19:42:04.306765+00:00",
+ "updated_at": "2026-12-10T20:12:27.530620+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -1770,7 +1770,7 @@
    "cidade": "SENADOR CANEDO",
    "obra_id": "3c2c5ab532d38050b12ece99f8e0fa0d",
    "proprietario": "MORAIS PARTICIPACOES IMOBILIARIAS SPE I LTDA",
-   "mestre": null,
+   "mestre": "WILLIAN RODRIGUES",
    "eng": "Isaac Natan",
    "despachante": "YAN",
    "previsao_inicio_obra": "2026-11-15",
@@ -1789,7 +1789,7 @@
    "art_feita_paga": "SIM",
    "escritura_registrada": "NÃO",
    "certidao_lote": "INEXISTE",
-   "contrato_mestre": "NÃO",
+   "contrato_mestre": "SIM",
    "contrato_investidor": "NÃO",
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "NÃO",
@@ -1810,7 +1810,7 @@
    "cidade": "SENADOR CANEDO",
    "obra_id": "3c2c5ab532d380088dd4e49e1331dc15",
    "proprietario": "MORAIS PARTICIPACOES IMOBILIARIAS SPE I LTDA",
-   "mestre": null,
+   "mestre": "WILLIAN RODRIGUES",
    "eng": "Isaac Natan",
    "despachante": null,
    "previsao_inicio_obra": "2026-12-07",
@@ -1829,7 +1829,7 @@
    "art_feita_paga": "NÃO",
    "escritura_registrada": "NÃO",
    "certidao_lote": "INEXISTE",
-   "contrato_mestre": "NÃO",
+   "contrato_mestre": "SIM",
    "contrato_investidor": "SIM",
    "taxas_alvara_pagas": "NÃO",
    "projeto_aprovado": "NÃO",
