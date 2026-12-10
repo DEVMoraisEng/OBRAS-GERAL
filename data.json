@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T11:00:42.273982+00:00",
+ "updated_at": "2026-12-10T12:12:03.093800+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -2757,7 +2757,7 @@
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
@@ -2877,7 +2877,7 @@
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
@@ -2917,7 +2917,7 @@
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
    "issqn": "NÃO",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
@@ -2957,7 +2957,7 @@
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
@@ -3357,7 +3357,7 @@
    "ret_armazenado": "NÃO",
    "taxas_habite_se": "SIM",
    "issqn": "NÃO",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
@@ -3837,7 +3837,7 @@
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
    "issqn": "SIM",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "SIM",
    "certidoes_matricula": "SIM",
    "modelo3d": null
@@ -6357,7 +6357,7 @@
    "ret_armazenado": "SIM",
    "taxas_habite_se": "SIM",
    "issqn": "NÃO",
-   "cno_cnd": "NÃO",
+   "cno_cnd": "SIM",
    "armazenou_habite": "NÃO",
    "certidoes_matricula": "NÃO",
    "modelo3d": null
