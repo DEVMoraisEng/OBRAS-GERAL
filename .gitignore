@@ -1,1 +1,4 @@
 __pycache__/
+# Cloudflare: pasta montada na hora do deploy
+nuvem/site/
+nuvem/.wrangler/
