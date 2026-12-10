@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T19:03:47.612885+00:00",
+ "updated_at": "2026-12-10T19:42:04.306765+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -6114,7 +6114,7 @@
    "taxas_alvara_pagas": "SIM",
    "projeto_aprovado": "SIM",
    "incorporacao_finalizada": "SIM",
-   "ret_armazenado": null,
+   "ret_armazenado": "SIM",
    "taxas_habite_se": "NÃO",
    "issqn": "NÃO",
    "cno_cnd": "NÃO",
