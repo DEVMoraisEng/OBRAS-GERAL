@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T01:59:28.309804+00:00",
+ "updated_at": "2026-12-10T03:00:42.297547+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -15077,7 +15077,7 @@
   },
   "TC 62": {
    "status": "habite_concluido",
-   "prazo": null,
+   "prazo": "a",
    "endereco": "TB 21 QD 51 LT 23",
    "setor": "TERRABELA CERRADO",
    "habite": [
@@ -16524,6 +16524,14 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-10T03:00:42.297547+00:00",
+   "ref": "TC 62",
+   "endereco": "TB 21 QD 51 LT 23",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "prazo",
+   "para": "a"
+  },
   {
    "em": "2026-12-09T18:57:16.989731+00:00",
    "ref": "BR 11",
