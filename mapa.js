@@ -74,6 +74,8 @@ async function api(payload,ms){
   try{
     for(let tent=0;;tent++){
       const r=await fetch(API_ESCRITA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corpo),signal:ctrl.signal});
+      /* 11/12/26 (atrás do login): crachá recusado = login vencido; a gravação fica na fila (SEM_SESSAO), nunca sai */
+      if(r.status===401||r.status===403||r.type==="opaqueredirect") return {ok:false,erro:"NAO_AUTORIZADO"};
       const tx=await r.text();
       try{ return JSON.parse(tx); }catch(e){ if(tent>=2) throw new Error("RESPOSTA_INVALIDA"); await new Promise(ok=>setTimeout(ok,800*(tent+1))); }
     }
@@ -1671,7 +1673,7 @@ async function baixarOffline(peloClique){
     const c=await caches.open(PAG_CACHE);
     for(const u of OFF.faltam.slice()){
       try{ const r=await fetch(u,{cache:"no-cache"});
-        if(r&&r.ok) await c.put(u,r);
+        if(r&&r.ok&&!r.redirected) await c.put(u,r);
         else if(!r||r.status!==404) throw new Error("HTTP "+(r&&r.status));
         OFF.faltam=OFF.faltam.filter(x=>x!==u);            // 404 = setor sem mapa de casas: não conta
       }catch(e){ OFF.erro=true; if(!navigator.onLine) break; }
