@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T16:56:59.680545+00:00",
+ "updated_at": "2026-12-11T17:11:57.581583+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14273,12 +14273,12 @@
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
-   "agendou_pre_vistoria": "NÃO",
+   "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": "2026-12-11",
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-11-13\",\"acc\":6,\"ret\":\"2026-11-13\",\"trav\":\"2026-11-19\"},\"r\":{},\"em\":\"2026-11-19T20:07:39.940Z\",\"por\":\"Guilherme Gouveia\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-11-13\",\"acc\":6,\"ret\":\"2026-11-13\",\"trav\":\"2026-11-19\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T17:11:40.198Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -16435,7 +16435,9 @@
     "2026-07-13",
     "MANHÃ"
    ],
-   "pv": {}
+   "pv": {
+    "1": "2026-12-11"
+   }
   },
   "A7": {
    "status": "acima_prazo",
@@ -16528,6 +16530,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-11T17:11:57.581583+00:00",
+   "ref": "A8",
+   "endereco": "APOLO LYKEIOS QD 01 LT 35",
+   "setor": "ACROPOLE",
+   "tipo": "pre_vistoria",
+   "casa": "1",
+   "data_pv": "2026-12-11"
+  },
   {
    "em": "2026-12-11T12:01:54.671345+00:00",
    "ref": "TC 48",
