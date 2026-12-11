@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T12:59:45.260216+00:00",
+ "updated_at": "2026-12-11T13:04:30.277511+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8760,7 +8760,7 @@
    "obs_conferencia": "▸ 04/11/2026 15:28 · Caio Araujo\nverificação será na sexta 06/11",
    "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":15,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-10\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T12:00:11.472Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
-   "vist_completo": 0,
+   "vist_completo": 1,
    "vist_prestador": 0,
    "apta_desde": "2026-10-26"
   },
