@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T13:41:58.410024+00:00",
+ "updated_at": "2026-12-11T14:12:07.702721+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14274,7 +14274,7 @@
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "NÃO",
-   "data_pre_vistoria": null,
+   "data_pre_vistoria": "2026-12-11",
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
