@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T11:51:04.280686+00:00",
+ "updated_at": "2026-12-11T12:00:47.156942+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8673,12 +8673,12 @@
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
-   "agendou_pre_vistoria": "NÃO",
+   "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-11-25\",\"acc\":16,\"ret\":\"2026-11-25\",\"trav\":\"2026-12-11\"},\"r\":{},\"em\":\"2026-12-11T11:50:31.662Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-11-25\",\"acc\":16,\"ret\":\"2026-11-25\",\"trav\":\"2026-12-11\"},\"r\":{},\"em\":\"2026-12-11T11:51:04.453Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -8753,12 +8753,12 @@
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "NÃO",
-   "agendou_pre_vistoria": "NÃO",
-   "data_pre_vistoria": null,
+   "agendou_pre_vistoria": "SIM",
+   "data_pre_vistoria": "2026-12-11",
    "reparos_pre_vistoria": "NÃO",
    "conferencia": "CONFERIDO OK",
    "obs_conferencia": "▸ 04/11/2026 15:28 · Caio Araujo\nverificação será na sexta 06/11",
-   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":15,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-10\"},\"r\":{},\"em\":\"2026-11-10T11:57:13.791Z\",\"por\":\"Caio Araujo\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":15,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-10\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T12:00:11.472Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -15243,7 +15243,9 @@
     "2026-05-11",
     "MANHÃ"
    ],
-   "pv": {}
+   "pv": {
+    "1": "2026-12-11"
+   }
   },
   "TC 47": {
    "status": "fin_prazo",
@@ -15254,7 +15256,9 @@
     "2026-05-15",
     "TARDE"
    ],
-   "pv": {}
+   "pv": {
+    "1": ""
+   }
   },
   "TC 46": {
    "status": "fin_prazo",
@@ -16524,6 +16528,24 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-11T12:00:47.156942+00:00",
+   "ref": "TC 48",
+   "endereco": "TB 18 QD 49 LT 29",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "pre_vistoria",
+   "casa": "1",
+   "data_pv": "2026-12-11"
+  },
+  {
+   "em": "2026-12-11T12:00:47.156942+00:00",
+   "ref": "TC 47",
+   "endereco": "TB 18 QD 49 LT 27",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "pre_vistoria",
+   "casa": "1",
+   "data_pv": ""
+  },
   {
    "em": "2026-12-11T03:00:41.050459+00:00",
    "ref": "ES1",
