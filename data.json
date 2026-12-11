@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T17:27:00.599281+00:00",
+ "updated_at": "2026-12-11T17:46:05.453150+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -14280,8 +14280,8 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-11-13\",\"acc\":6,\"ret\":\"2026-11-13\",\"trav\":\"2026-11-19\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T17:11:40.198Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
-   "vist_completo": 0,
-   "vist_prestador": 0,
+   "vist_completo": 1,
+   "vist_prestador": 1,
    "apta_desde": "2026-11-13"
   },
   {
