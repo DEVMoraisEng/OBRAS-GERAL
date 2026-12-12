@@ -140,3 +140,11 @@ def test_fora_do_endereco_novo_nada_muda(navegador):
     assert chamar(pg, {"action": "medSalvar", "setor": "J", "ref": "A", "status": "finalizada"})["via"] == "antigo"
     assert srv.worker == [] and srv.ligadas_lidas == 0
     ctx.close()
+
+
+def test_vistoria_na_nuvem_tambem_vai_ao_worker_quando_ligada(navegador):
+    srv = Srv(ligadas=("vistNuvemLista",))
+    ctx, pg = abrir(navegador, NOVO, srv)
+    assert chamar(pg, {"action": "vistNuvemLista", "vendaId": "x"})["via"] == "novo"
+    assert chamar(pg, {"action": "vistNuvemSalvar", "vist": {}})["via"] == "antigo"
+    ctx.close()

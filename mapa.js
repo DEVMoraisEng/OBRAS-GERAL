@@ -66,7 +66,7 @@ function pintarUsuario(){
   } else u.innerHTML=`<a class="hbt" href="${PORTAL}login.html" title="Entre para preencher o status das obras e as medições">Entrar no portal</a>`;
 }
 
-/* ==== PROGRAMA NOVO (12/12/26) — medições e conferência de compras sem o Apps Script, ação por ação, com chave ====
+/* ==== PROGRAMA NOVO (12/12/26) — medições, conferência de compras e vistoria na nuvem sem o Apps Script, ação por ação, com chave ====
    Só no endereço novo (portal.moraisengenhariaeconstrucao.com). A lista de ações ligadas vem do programa novo
    (GET /api/acoes/ligadas), uma vez por página; falhou ou veio vazia = TUDO segue para o Apps Script como antes.
    Ação ligada vai para POST /api/acao/<ação> com o mesmo corpo (o token vai no X-Sessao). usarAntigo ou sessão
@@ -74,7 +74,8 @@ function pintarUsuario(){
    volta para a tela e não repete (gravaria 2x). Crachá do Access vencido (redirecionamento) = NAO_AUTORIZADO, e a
    gravação fica na fila do aparelho como hoje. Ligar/desligar: portal_api.acao_ligada (PORTAL-API 0046). */
 const OG_HOST_NOVO="portal.moraisengenhariaeconstrucao.com";
-const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","ocResponder","mapaVersao"]);
+const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","ocResponder","mapaVersao",
+  "vistNuvemSalvar","vistNuvemLista","vistNuvemAbrir","vistNuvemFoto","vistNuvemCheck","vistNuvemApagar"]);   // vistoria na nuvem (0051): ligar as seis juntas
 let _ogLigadas=null;
 function ogLigadas(){
   if(!_ogLigadas) _ogLigadas=(async()=>{
