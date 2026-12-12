@@ -777,7 +777,7 @@ async function gerarFila(){
   for(let i=0;i<lista.length;i++){ const x=lista[i];
     const blob=await gerarPDF(E,x.filtro), nome=nomes[i], id="p_"+E.id+"_"+(x.filtro?limpaNome(x.filtro):"completo");
     await gravarDB("pdfs",{id,vendaId:E.vendaId,vistId:E.id,nome,blob,criadoEm:new Date().toISOString(),enviado:false});
-    await gravarDB("envios",{id:"e_"+id,pdfId:id,vistId:E.id,vendaId:E.vendaId,tipo:x.tipo,filename:nome,substituir:subst,opId:"vist_"+id.replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36),criadoEm:new Date().toISOString()});
+    await gravarDB("envios",{id:"e_"+id,pdfId:id,vistId:E.id,vendaId:E.vendaId,tipo:x.tipo,filename:nome,substituir:subst,anteriores:(E.pdfNomes||[]).slice(),lote:nomes.slice(),opId:"vist_"+id.replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36),criadoEm:new Date().toISOString()});
   }
   E.pdfNomes=nomes;
 }
@@ -797,6 +797,53 @@ async function finalizar(){
   toast(navigator.onLine?"PDFs gerados — enviando para a casa…":"Sem internet: PDFs guardados, sobem sozinhos depois ✓");
   pintarPasso(); sincronizar(CTX);
 }
+/* 11/12: no endereço novo (portal.moraisengenhariaeconstrucao.com) o PDF vai pelo envio do Worker, sem Apps Script:
+   POST /api/upload/iniciar -> PUT direto no Storage -> POST /api/upload/concluir (chave 'upload', PORTAL-API #6).
+   Chave desligada / base fechada / recusa -> {usarAntigo} e segue pelo vistoriaEnviar (Apps Script) como hoje.
+   Fila offline igual: o envio só sai do IndexedDB quando o servidor confirma; en.up guarda o pedido para retomar.
+   Troca dos PDFs anteriores: só quando o servidor ecoa substituir:true (0027); sem o eco, vai pelo Apps Script.
+   Depois que o arquivo subiu, nunca volta para o Apps Script (o concluir repete sem duplicar). */
+const COL_NOVO={completo:"VISTORIA - RELATÓRIO COMPLETO",prestador:"VISTORIA - POR PRESTADOR"};
+function noEnderecoNovo(){ return window.OG_ENDERECO_NOVO===true||/(^|\.)moraisengenhariaeconstrucao\.com$/i.test(location.hostname); }
+function tokenSessao(){ const c=CTX&&CTX.sessao; if(c&&c.token) return c.token;
+  try{ const s=JSON.parse(localStorage.getItem("morais_sessao")||"null"); return s&&s.token||""; }catch(e){ return ""; } }
+async function postNovo(rota,corpo){
+  const r=await fetch("/api/upload/"+rota,{method:"POST",redirect:"manual",credentials:"same-origin",headers:{"content-type":"application/json","x-sessao":tokenSessao()},body:JSON.stringify(corpo)});
+  if(r.type==="opaqueredirect"||r.redirected||(r.status>=300&&r.status<400)) return {status:401,j:{erro:"NAO_AUTORIZADO"}};   // crachá do Access vencido
+  let j=null; try{ j=await r.json(); }catch(e){} return {status:r.status,j:j||{}};
+}
+/* só os nomes da geração anterior (e o próprio nome); nunca os irmãos do mesmo lote, que acabaram de subir */
+function substNovo(en){ const ant=en.anteriores||[]; if(!ant.length) return [];
+  const irmaos=new Set((en.lote||[]).filter(n=>n!==en.filename));
+  return [...new Set(ant.concat([en.filename]))].filter(n=>!irmaos.has(n)); }
+async function enviarNovo(en,pdf){
+  if(!noEnderecoNovo()||!COL_NOVO[en.tipo]||!Array.isArray(en.lote)) return {usarAntigo:true};
+  if(!tokenSessao()) return {ok:false,erro:"SEM_LOGIN"};
+  const salvar=()=>gravarDB("envios",en), falhou=async()=>{ en.up=en.up||{}; en.up.tent=(en.up.tent||0)+1; if(en.up.tent>3&&!en.up.subiu){ en.up=null; en.semNovo=true; await salvar(); return {usarAntigo:true}; } await salvar(); return null; };
+  if(en.semNovo) return {usarAntigo:true};
+  if(!en.up||!en.up.id||(!en.up.subiu&&Date.now()>(en.up.ate||0)-120000)){
+    const subst=substNovo(en), corpo={apelido:"vendas",pagina:en.vendaId,coluna:COL_NOVO[en.tipo],nome:en.filename,tamanho:pdf.blob.size,tipo:"application/pdf"};
+    if(subst.length) corpo.substituir=subst;
+    let a; try{ a=await postNovo("iniciar",corpo); }catch(e){ return null; }   // sem rede: tenta depois
+    if(a.status===401) return {ok:false,erro:"NAO_AUTORIZADO"};
+    if(a.status>=500) return falhou();
+    if(a.status!==200||!a.j.ok||!a.j.upload_id||!a.j.url) return {usarAntigo:true};   // 404 desligada, 403, 400, 413, 422
+    if(subst.length&&a.j.substituir!==true) return {usarAntigo:true};               // servidor sem a troca dos antigos
+    en.up={id:a.j.upload_id,url:a.j.url,ate:Date.now()+(+a.j.expira_em_s||7200)*1000,subiu:false,tent:(en.up&&en.up.tent)||0}; await salvar();
+  }
+  if(!en.up.subiu){
+    let p; try{ p=await fetch(en.up.url,{method:"PUT",headers:{"content-type":"application/pdf","x-upsert":"false"},body:pdf.blob}); }catch(e){ return null; }
+    if(p.ok||p.status===409){ en.up.subiu=true; await salvar(); }
+    else { if(p.status>=400&&p.status<500) en.up.id=null; return falhou(); }   // URL recusada: pede outra na próxima
+  }
+  let c; try{ c=await postNovo("concluir",{upload_id:en.up.id}); }catch(e){ return null; }
+  if(c.status===200&&c.j.ok) return {ok:true,via:"novo",nome:c.j.nome};
+  if(c.status===401) return {ok:false,erro:"NAO_AUTORIZADO"};
+  if(c.status===409){ en.up.subiu=false; await salvar(); return null; }                 // o arquivo não chegou: sobe de novo
+  if(c.status===410||c.status===404||(c.status===422&&c.j.erro==="TAMANHO_DIFERENTE")){ en.up={tent:(en.up.tent||0)+1}; await salvar(); return null; }
+  if(c.status===422){ en.up=null; en.semNovo=true; await salvar(); return {usarAntigo:true}; }   // banco recusou (o Worker já apagou o arquivo): vai pelo Apps Script
+  return null;                                                                          // 5xx: tenta depois
+}
 function paraB64(blob){ return new Promise((ok,er)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]||""); r.onerror=()=>er(r.error); r.readAsDataURL(blob); }); }
 let _sinc=false;
 async function sincronizar(ctx){
@@ -810,7 +857,9 @@ async function sincronizar(ctx){
   try{
     for(const en of fila.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)))){
       const pdf=await pegar("pdfs",en.pdfId); if(!pdf){ await apagar("envios",en.id); continue; }
-      let r=null; try{ r=await CTX.api({action:"vistoriaEnviar",pageId:en.vendaId,tipo:en.tipo,filename:en.filename,mimeType:"application/pdf",dataBase64:await paraB64(pdf.blob),opId:en.opId,substituir:en.substituir||undefined},240000); }catch(e){ r=null; }
+      let r=null, nv=null; try{ nv=await enviarNovo(en,pdf); }catch(e){ nv=null; }
+      if(nv&&!nv.usarAntigo) r=nv;
+      else if(nv) try{ r=await CTX.api({action:"vistoriaEnviar",pageId:en.vendaId,tipo:en.tipo,filename:en.filename,mimeType:"application/pdf",dataBase64:await paraB64(pdf.blob),opId:en.opId,substituir:en.substituir||undefined},240000); }catch(e){ r=null; }
       if(r&&r.ok){ ok++; await apagar("envios",en.id); pdf.enviado=true; await gravarDB("pdfs",pdf);
         const resto=(await todos("envios")).filter(x=>x.vistId===en.vistId);
         if(!resto.length){ const v=await pegar("vist",en.vistId); if(v){ v.status="enviada"; v.atualizadoEm=new Date().toISOString(); v.nuvemPend=true; await gravarDB("vist",v);
