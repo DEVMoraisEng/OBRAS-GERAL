@@ -66,12 +66,47 @@ function pintarUsuario(){
   } else u.innerHTML=`<a class="hbt" href="${PORTAL}login.html" title="Entre para preencher o status das obras e as medições">Entrar no portal</a>`;
 }
 
+/* ==== PROGRAMA NOVO (12/12/26) — medições e conferência de compras sem o Apps Script, ação por ação, com chave ====
+   Só no endereço novo (portal.moraisengenhariaeconstrucao.com). A lista de ações ligadas vem do programa novo
+   (GET /api/acoes/ligadas), uma vez por página; falhou ou veio vazia = TUDO segue para o Apps Script como antes.
+   Ação ligada vai para POST /api/acao/<ação> com o mesmo corpo (o token vai no X-Sessao). usarAntigo ou sessão
+   recusada (401) = o programa novo NÃO gravou nada: segue para o Apps Script igual a hoje. Qualquer outra resposta
+   volta para a tela e não repete (gravaria 2x). Crachá do Access vencido (redirecionamento) = NAO_AUTORIZADO, e a
+   gravação fica na fila do aparelho como hoje. Ligar/desligar: portal_api.acao_ligada (PORTAL-API 0046). */
+const OG_HOST_NOVO="portal.moraisengenhariaeconstrucao.com";
+const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","ocResponder","mapaVersao"]);
+let _ogLigadas=null;
+function ogLigadas(){
+  if(!_ogLigadas) _ogLigadas=(async()=>{
+    try{ const r=await fetch("/api/acoes/ligadas",{method:"GET",headers:{"X-Sessao":S.token},cache:"no-store",credentials:"same-origin"});
+      const j=await r.json(); return (j&&j.ok&&Array.isArray(j.acoes))?j.acoes:[]; }
+    catch(e){ return []; }
+  })();
+  return _ogLigadas;
+}
+/* devolve a resposta do programa novo, ou null = "vá pelo Apps Script como sempre" */
+async function acaoNovo(payload,signal){
+  const acao=payload&&payload.action;
+  if(location.hostname!==OG_HOST_NOVO||!OG_ACOES_NOVO.has(acao)||!S||!S.token) return null;
+  if((await ogLigadas()).indexOf(acao)<0) return null;
+  const corpo=Object.assign({},payload); delete corpo.token;
+  const r=await fetch("/api/acao/"+encodeURIComponent(acao),{method:"POST",redirect:"manual",credentials:"same-origin",
+    headers:{"Content-Type":"application/json","X-Sessao":S.token},body:JSON.stringify(corpo),signal});
+  if(r.type==="opaqueredirect"||(r.status>=300&&r.status<400)) return {ok:false,erro:"NAO_AUTORIZADO"};
+  if(r.status===401) return null;
+  let j; try{ j=JSON.parse(await r.text()); }catch(e){ throw new Error("RESPOSTA_INVALIDA"); }
+  if(j&&j.usarAntigo===true) return null;
+  return j;
+}
+/* ==== FIM PROGRAMA NOVO ==== */
 /* ---------------- chamada ao Apps Script (com fila offline) ---------------- */
 async function api(payload,ms){
   if(!S||!S.token) return {ok:false,erro:"SEM_LOGIN"};
   const corpo=Object.assign({token:S.token},payload);
   const ctrl=new AbortController(), tm=setTimeout(()=>ctrl.abort(),ms||45000);
   try{
+    const nv=await acaoNovo(payload,ctrl.signal);
+    if(nv) return nv;
     for(let tent=0;;tent++){
       const r=await fetch(API_ESCRITA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corpo),signal:ctrl.signal});
       /* 11/12/26 (atrás do login): crachá recusado = login vencido; a gravação fica na fila (SEM_SESSAO), nunca sai */
