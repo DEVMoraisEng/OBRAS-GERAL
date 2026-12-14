@@ -849,42 +849,65 @@ function paraB64(blob){ return new Promise((ok,er)=>{ const r=new FileReader(); 
    O envio antigo mandava os irmãos do lote em "substituir" e cada prestador apagava o anterior. Roda com a fila vazia,
    uma vez por abertura. Não apaga nada: só envia o que não está na casa, sem "substituir", e só quando tudo o que já
    está na coluna também existe neste aparelho. PDF conferido ganha p.conferido e não é mais olhado. */
-let _recFeito=false;
+let _recFeito=false, _recRodando=false;
 const nomeIgual=n=>String(n||"").slice(0,180).normalize("NFC");
 async function nomesNaCasa(vendaId){
   const r=await CTX.api({action:"vistoriaArquivos",pageId:vendaId},60000);
-  if(!r||!r.ok) return null;
+  if(!r||!r.ok) throw new Error((r&&r.erro)||"sem resposta");
   const l=x=>(x||[]).map(f=>nomeIgual(f.nome));
   return {completo:l(r.completo),prestador:l(r.prestador)};
 }
-async function recuperarPdfs(){
-  if(_recFeito) return;
-  const pdfs=(await todos("pdfs")).filter(p=>p&&p.enviado&&!p.conferido&&p.blob);
-  if(!pdfs.length) return;
-  const vigentes={}; (await todos("vist")).forEach(v=>{ if(v.pdfNomes&&v.pdfNomes.length) vigentes[v.id]=v.pdfNomes.map(nomeIgual); });
-  const meus=(await todos("pdfs")).map(p=>nomeIgual(p.nome));
-  let enviados=0, presos=0, falhou=false;
-  for(const vendaId of [...new Set(pdfs.map(p=>p.vendaId))]){
-    let casa=await nomesNaCasa(vendaId); if(!casa){ falhou=true; continue; }
-    const conferidos=[];
-    for(const p of pdfs.filter(x=>x.vendaId===vendaId)){
-      const nome=nomeIgual(p.nome), conf=/ - CONFER[ÊE]NCIA /.test(p.nome), tipo=conf||/ - COMPLETO - /.test(p.nome)?"completo":"prestador";
-      if(casa[tipo].includes(nome)||(!conf&&vigentes[p.vistId]&&!vigentes[p.vistId].includes(nome))){ conferidos.push(p); continue; }
-      if(casa[tipo].some(n=>!meus.includes(n))){ presos++; continue; }
-      const r=await CTX.api({action:"vistoriaEnviar",pageId:vendaId,tipo,filename:p.nome,mimeType:"application/pdf",dataBase64:await paraB64(p.blob),
-        opId:"rec_"+String(p.id).replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36)},240000);
-      if(!r||!r.ok){ falhou=true; continue; }
-      const depois=await nomesNaCasa(vendaId);
-      if(!depois){ falhou=true; break; }
-      if(!depois[tipo].includes(nome)||casa[tipo].some(n=>!depois[tipo].includes(n))){
-        _recFeito=true; toast("Vistoria: um PDF sumiu da casa. Parei o reenvio — avise o escritório."); return; }
-      casa=depois; enviados++; conferidos.push(p);
+const tipoPdf=p=>/ - CONFER[ÊE]NCIA /.test(p.nome)||/ - COMPLETO - /.test(p.nome)?"completo":"prestador";
+/* versão que ainda vale: a que está na vistoria (ou relatório de conferência); a substituída não volta */
+async function vigentesPdf(){
+  const v={}; (await todos("vist")).forEach(x=>{ if(x.pdfNomes&&x.pdfNomes.length) v[x.id]=x.pdfNomes.map(nomeIgual); });
+  return p=>/ - CONFER[ÊE]NCIA /.test(p.nome)||!v[p.vistId]||v[p.vistId].includes(nomeIgual(p.nome));
+}
+/* op.casa = só esta casa, a pedido (olha de novo também os já conferidos); op.diz = mostra o andamento na tela */
+async function recuperarPdfs(op){
+  op=op||{}; const diz=op.diz||(()=>{});
+  if(_recRodando){ diz("Já estou enviando. Aguarde."); return; }
+  if(!op.casa&&_recFeito) return;
+  _recRodando=true;
+  let enviados=0; const problemas=[];
+  try{
+    const todosPdfs=await todos("pdfs"), vale=await vigentesPdf(), meus=todosPdfs.map(p=>nomeIgual(p.nome));
+    const pdfs=todosPdfs.filter(p=>p&&p.enviado&&p.blob&&(op.casa?p.vendaId===op.casa:!p.conferido))
+      .sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm)));
+    for(const vendaId of [...new Set(pdfs.map(p=>p.vendaId))]){
+      try{
+        diz("Conferindo o que está na casa…");
+        let casa=await nomesNaCasa(vendaId);
+        for(const p of pdfs.filter(x=>x.vendaId===vendaId)){
+          const nome=nomeIgual(p.nome), tipo=tipoPdf(p);
+          if(!casa[tipo].includes(nome)&&vale(p)){
+            if(casa[tipo].some(n=>!meus.includes(n))){ problemas.push("a casa tem um arquivo que não está neste aparelho"); break; }
+            diz("Enviando "+p.nome+"…");
+            const r=await CTX.api({action:"vistoriaEnviar",pageId:vendaId,tipo,filename:p.nome,mimeType:"application/pdf",dataBase64:await paraB64(p.blob),
+              opId:"rec_"+String(p.id).replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36)},240000);
+            if(!r||!r.ok){ problemas.push((r&&r.erro)||"sem resposta"); continue; }
+            const depois=await nomesNaCasa(vendaId);
+            if(!depois[tipo].includes(nome)||casa[tipo].some(n=>!depois[tipo].includes(n))){
+              _recFeito=true; problemas.push("um PDF sumiu da casa depois do envio; parei"); toast("Vistoria: um PDF sumiu da casa. Parei o reenvio — avise o escritório."); return {enviados,problemas}; }
+            casa=depois; enviados++;
+          }
+          p.conferido=true; await gravarDB("pdfs",p);
+        }
+      }catch(e){ problemas.push((e&&e.message)||"sem resposta"); }
     }
-    for(const p of conferidos){ p.conferido=true; await gravarDB("pdfs",p); }
-  }
-  _recFeito=!falhou;
-  if(enviados) toast(enviados+" PDF(s) de vistoria que faltavam foram salvos na casa ✓");
-  if(presos) toast("Vistoria: "+presos+" PDF(s) precisam de conferência — avise o escritório.");
+    if(!op.casa) _recFeito=!problemas.length;
+    if(enviados) toast(enviados+" PDF(s) de vistoria que faltavam foram salvos na casa ✓");
+    if(problemas.length&&!op.casa) toast("Vistoria: não consegui conferir todos os PDFs — avise o escritório.");
+    return {enviados,problemas};
+  } finally{ _recRodando=false; }
+}
+async function enviarFaltam(vendaId,botao){
+  const st=botao.nextElementSibling, diz=t=>{ st.textContent=t; };
+  if(!navigator.onLine){ diz("Sem internet agora."); return; }
+  botao.disabled=true;
+  let r=null; try{ r=await recuperarPdfs({casa:vendaId,diz}); }catch(e){ r={enviados:0,problemas:[(e&&e.message)||"erro"]}; }
+  botao.disabled=false;
+  if(r) diz(r.enviados+" PDF(s) enviado(s)."+(r.problemas.length?" Não consegui o resto: "+[...new Set(r.problemas)].join("; ")+". Tire um print desta tela.":" Feche e abra esta janela para conferir."));
 }
 let _sinc=false;
 async function sincronizar(ctx){
@@ -894,7 +917,7 @@ async function sincronizar(ctx){
   if(navigator.onLine&&CTX&&CTX.api){ nuvemAgendar(3000); setTimeout(ckFlush,3500); }   // 06/11
   if(_sinc||!navigator.onLine||!CTX||!CTX.api) return; _sinc=true;
   let fila=[]; try{ fila=await todos("envios"); }catch(e){ _sinc=false; return; }
-  if(!fila.length){ try{ await recuperarPdfs(); }catch(e){} _sinc=false; return; } let ok=0, erro="";
+  let ok=0, erro="";
   try{
     for(const en of fila.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)))){
       const pdf=await pegar("pdfs",en.pdfId); if(!pdf){ await apagar("envios",en.id); continue; }
@@ -909,6 +932,7 @@ async function sincronizar(ctx){
       else break;   // sem resposta: tenta de novo depois
     }
   } finally { _sinc=false; await recontar(); }
+  try{ await recuperarPdfs(); }catch(e){}
   if(ok) toast(ok+" PDF(s) de vistoria salvos na casa ✓");
   if(erro) toast("Vistoria: não enviou ("+(erro==="SEM_LOGIN"?"entre no portal":erro)+") — tenta de novo sozinho");
   if(E&&PASSO===3) pintarPasso();
@@ -1052,11 +1076,15 @@ async function docsHtml(V0){
     let loc=[]; try{ loc=(await todos("pdfs")).filter(p=>p.vendaId===V0.id).sort((a,b)=>String(b.criadoEm).localeCompare(String(a.criadoEm))); }catch(e){}
     let srv=null, err="";
     if(navigator.onLine&&CTX&&CTX.api){ try{ const r=await CTX.api({action:"vistoriaArquivos",pageId:V0.id},30000); if(r&&r.ok) srv=r; else err=(r&&r.erro)||"sem resposta"; }catch(e){ err="sem resposta"; } }
+    const naCasa=srv?(srv.completo||[]).concat(srv.prestador||[]).map(f=>nomeIgual(f.nome)):null;
+    const vale=await vigentesPdf().catch(()=>(()=>false));
+    const faltam=new Set(naCasa?loc.filter(p=>p.enviado&&p.blob&&vale(p)&&!naCasa.includes(nomeIgual(p.nome))).map(p=>nomeIgual(p.nome)):[]);
     const lnk=f=>`<div class="lst"><div class="i"><b>${esc(f.nome)}</b></div><a class="bt az" href="${esc(f.url)}" target="_blank" rel="noopener">Abrir</a></div>`;
     return `${srv?`<div class="ct">Salvos na casa (Notion)</div>${(srv.completo||[]).concat(srv.prestador||[]).length?(srv.completo||[]).map(lnk).join("")+(srv.prestador||[]).map(lnk).join(""):`<div class="info">Nenhum PDF de vistoria salvo nesta casa ainda.</div>`}`
         :`<div class="info am">${navigator.onLine?"Não consegui ler os documentos do Notion ("+esc(err)+").":"Sem internet: os documentos do Notion abrem quando a conexão voltar. Abaixo, os que estão neste aparelho."}</div>`}
+      ${faltam.size?`<button class="bt az" style="width:100%;margin-top:10px" onclick="Vistoria._enviarFaltam('${esc(V0.id)}',this)">Enviar para a casa os ${faltam.size} que faltam</button><div class="info" aria-live="polite">Estes PDFs estão só neste aparelho.</div>`:""}
       <div class="ct" style="margin-top:12px">Neste aparelho (abrem sem internet)</div>
-      ${loc.length?loc.map(p=>`<div class="lst"><div class="i"><b>${esc(p.nome)}</b><span>${p.enviado?"✓ já salvo na casa":"⏳ aguardando envio"}</span></div><button class="bt gh" onclick="Vistoria._abrirPdf('${esc(p.id)}')">Abrir</button></div>`).join("")
+      ${loc.length?loc.map(p=>`<div class="lst"><div class="i"><b>${esc(p.nome)}</b><span>${!p.enviado?"⏳ aguardando envio":faltam.has(nomeIgual(p.nome))?"✗ não está na casa":naCasa&&naCasa.includes(nomeIgual(p.nome))?"✓ já salvo na casa":naCasa?"versão antiga":"enviado"}</span></div><button class="bt gh" onclick="Vistoria._abrirPdf('${esc(p.id)}')">Abrir</button></div>`).join("")
         :`<div class="info">Nenhum PDF de vistoria desta casa neste aparelho.</div>`}`;
 }
 async function documentos(venda,ctx,alvoId){
@@ -1076,7 +1104,7 @@ window.Vistoria={
   _fechar:fechar, _lista:()=>{ capturarSigs(); salvarJa().then(()=>abrir(VENDA,CTX)); }, _nova:nova, _continuar:continuar, _excluir:excluir,
   _passo:irPasso, _avancar:avancar, _dado:dado, _item:item, _cls:cls, _addFotos:addFotos, _remFoto:i=>{ FOTOS.splice(i,1); pintarFotos(); },
   _salvarItem:salvarItem, _fecharModal:fecharModal, _remItem:remItem, _abreItem:abreItem, _foto:verFoto, _limparSig:limparSig,
-  _finalizar:finalizar, _baixar:baixar, _abrirPdf:abrirPdf,
+  _finalizar:finalizar, _baixar:baixar, _abrirPdf:abrirPdf, _enviarFaltam:enviarFaltam,
   /* 27/10 */
   _editFoto:editFotoModal, _edFerr:k=>{ if(!ED) return; ED.ferr=k; ED.crop=null; edRender(); edBarras(); }, _edCor:c=>{ if(ED){ ED.cor=c; edBarras(); } },
   _edEsp:i=>{ if(ED){ ED.esp=i; edBarras(); } }, _edDesfazer:edDesfazer, _edGirar:edGirar, _edCortar:edCortar, _edSair:edSair, _edSalvar:edSalvar,
