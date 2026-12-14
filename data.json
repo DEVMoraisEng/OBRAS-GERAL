@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T16:39:35.581875+00:00",
+ "updated_at": "2026-12-14T16:41:55.268465+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -11121,7 +11121,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-10-28\",\"acc\":11,\"ret\":\"2026-11-06\",\"trav\":\"2026-11-10\"},\"r\":{\"ini\":\"2026-11-10\",\"ret\":\"2026-11-10\",\"acc\":7,\"trav\":\"2026-11-17\"},\"em\":\"2026-11-17T18:19:28.389Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-11-18",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 2,
    "apta_desde": "2026-10-28"
   },
   {
@@ -13081,7 +13081,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":10,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-05\"},\"r\":{\"ini\":\"2026-11-06\",\"acc\":4,\"ret\":\"2026-11-06\",\"trav\":\"2026-11-10\"},\"em\":\"2026-11-10T14:21:20.748Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-11-20",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 2,
    "apta_desde": "2026-10-26"
   },
   {
@@ -13181,7 +13181,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-10-02\",\"acc\":18,\"ret\":\"2026-10-02\",\"trav\":\"2026-10-20\"},\"r\":{\"ini\":\"2026-10-28\",\"ret\":\"2026-10-28\",\"acc\":19,\"trav\":\"2026-11-16\"},\"em\":\"2026-11-17T18:23:17.004Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-11-17",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 5,
    "apta_desde": "2026-10-02"
   },
   {
@@ -13221,7 +13221,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-09-17\",\"acc\":39,\"ret\":\"2026-09-17\",\"trav\":\"2026-10-26\"},\"r\":{\"ini\":\"2026-10-21\",\"acc\":14,\"ret\":\"2026-10-21\",\"trav\":\"2026-11-04\"},\"em\":\"2026-11-04T13:28:10.411Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-11-06",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 4,
    "apta_desde": "2026-09-17"
   },
   {
