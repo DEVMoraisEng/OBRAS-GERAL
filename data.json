@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T16:37:23.404963+00:00",
+ "updated_at": "2026-12-14T16:39:35.581875+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -11081,7 +11081,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-11\",\"acc\":8,\"ret\":\"2026-11-11\",\"trav\":\"2026-11-19\"},\"r\":{\"ini\":\"2026-11-19\",\"ret\":\"2026-11-19\",\"acc\":11,\"trav\":\"2026-11-30\"},\"em\":\"2026-11-30T14:42:35.160Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 4,
    "apta_desde": "2026-11-11"
   },
   {
@@ -13161,7 +13161,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-09\",\"acc\":4,\"ret\":\"2026-11-09\",\"trav\":\"2026-11-13\"},\"r\":{\"ini\":\"2026-10-28\",\"ret\":\"2026-11-16\",\"acc\":22,\"trav\":\"2026-11-19\"},\"em\":\"2026-11-19T11:59:51.212Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 2,
    "apta_desde": "2026-11-09"
   },
   {
@@ -13201,7 +13201,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-13\",\"acc\":6,\"ret\":\"2026-11-13\",\"trav\":\"2026-11-19\"},\"r\":{\"ini\":\"2026-11-24\",\"acc\":14,\"ret\":\"2026-11-24\",\"trav\":\"2026-12-08\"},\"em\":\"2026-12-08T15:49:25.953Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-12-11",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 4,
    "apta_desde": "2026-11-13"
   },
   {
@@ -14241,7 +14241,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-24\",\"acc\":6,\"ret\":\"2026-11-24\",\"trav\":\"2026-11-30\"},\"r\":{\"ini\":\"2026-12-08\",\"ret\":\"2026-12-08\",\"acc\":0,\"trav\":null},\"em\":\"2026-12-08T16:50:49.299Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 2,
+   "vist_prestador": 4,
    "apta_desde": "2026-11-24"
   },
   {
@@ -14401,7 +14401,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-05\",\"acc\":8,\"ret\":\"2026-11-05\",\"trav\":\"2026-11-13\"},\"r\":{\"ini\":\"2026-11-13\",\"ret\":\"2026-11-13\",\"acc\":6,\"trav\":\"2026-11-19\"},\"em\":\"2026-11-19T11:59:48.351Z\",\"por\":\"Guilherme Gouveia\"}",
    "data_entrega": "2026-11-20",
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 3,
    "apta_desde": "2026-11-05"
   },
   {
@@ -14421,7 +14421,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-12-01\",\"acc\":0,\"ret\":\"2026-12-01\",\"trav\":null},\"r\":{},\"em\":\"2026-12-01T09:11:37.323Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 3,
    "apta_desde": "2026-12-01"
   },
   {
