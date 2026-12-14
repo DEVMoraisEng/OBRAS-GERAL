@@ -95,17 +95,19 @@
         r.onerror = function(){ pronto(novo ? 0 : -1); };
         r.onblocked = function(){ pronto(-1); };
         r.onsuccess = function(){
-          var db = r.result, n = 0;
+          var db = r.result, n = 0, semProva = 0;
           try{
-            var lojas = ["envios", "vist"].filter(function(s){ return db.objectStoreNames.contains(s); });
+            var lojas = ["envios", "vist", "pdfs"].filter(function(s){ return db.objectStoreNames.contains(s); });
             if(!lojas.length){ db.close(); pronto(0); return; }
             var t = db.transaction(lojas, "readonly");
             lojas.forEach(function(s){
               var q = t.objectStore(s).getAll();
               q.onsuccess = function(){ (q.result || []).forEach(function(v){
-                if(s === "envios" || (v && (v.status === "rascunho" || v.editando))) n++; }); };
+                /* PDF marcado "enviado" só vale depois de conferido na casa (recuperar-pdfs.html grava conferido) */
+                if(s === "pdfs"){ if(v && v.enviado && !v.conferido) semProva++; }
+                else if(s === "envios" || (v && (v.status === "rascunho" || v.editando || v.nuvemPend))) n++; }); };
             });
-            t.oncomplete = function(){ db.close(); pronto(n); };
+            t.oncomplete = function(){ db.close(); pronto(semProva ? { n: n, pdfs: semProva } : n); };
             t.onerror = t.onabort = function(){ db.close(); pronto(-1); };
           }catch(e){ try{ db.close(); }catch(e2){} pronto(-1); }
         };
@@ -120,8 +122,10 @@
 
   function pendencias(){
     var lista = pendenciasLS();
-    return contarVistorias().then(function(n){
-      if(n > 0) lista.push({ chave: "morais_vistorias", rotulo: "Vistorias guardadas neste aparelho (rascunho ou PDF esperando envio)", link: "/OBRAS-GERAL/", n: n });
+    return contarVistorias().then(function(r){
+      var n = typeof r === "object" ? r.n : r;
+      if(typeof r === "object") lista.push({ chave: "morais_vistorias_pdfs", rotulo: "PDFs de vistoria para conferir se chegaram na casa", link: "/OBRAS-GERAL/recuperar-pdfs.html", n: r.pdfs });
+      if(n > 0) lista.push({ chave: "morais_vistorias", rotulo: "Vistorias guardadas neste aparelho (rascunho, PDF esperando envio ou ainda fora da nuvem)", link: "/OBRAS-GERAL/", n: n });
       if(n < 0) lista.push({ chave: "morais_vistorias", rotulo: "Vistorias: não deu para conferir agora", link: "/OBRAS-GERAL/", n: 1 });
       return lista;
     });

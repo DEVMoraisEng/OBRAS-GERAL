@@ -845,6 +845,47 @@ async function enviarNovo(en,pdf){
   return null;                                                                          // 5xx: tenta depois
 }
 function paraB64(blob){ return new Promise((ok,er)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]||""); r.onerror=()=>er(r.error); r.readAsDataURL(blob); }); }
+/* 14/12/2026 — CONFERE SE OS PDFs DESTE APARELHO CHEGARAM NA CASA e reenvia o que falta, sozinho.
+   O envio antigo mandava os irmãos do lote em "substituir" e cada prestador apagava o anterior. Roda com a fila vazia,
+   uma vez por abertura. Não apaga nada: só envia o que não está na casa, sem "substituir", e só quando tudo o que já
+   está na coluna também existe neste aparelho. PDF conferido ganha p.conferido e não é mais olhado. */
+let _recFeito=false;
+const nomeIgual=n=>String(n||"").slice(0,180).normalize("NFC");
+async function nomesNaCasa(vendaId){
+  const r=await CTX.api({action:"vistoriaArquivos",pageId:vendaId},60000);
+  if(!r||!r.ok) return null;
+  const l=x=>(x||[]).map(f=>nomeIgual(f.nome));
+  return {completo:l(r.completo),prestador:l(r.prestador)};
+}
+async function recuperarPdfs(){
+  if(_recFeito) return;
+  const pdfs=(await todos("pdfs")).filter(p=>p&&p.enviado&&!p.conferido&&p.blob);
+  if(!pdfs.length) return;
+  const vigentes={}; (await todos("vist")).forEach(v=>{ if(v.pdfNomes&&v.pdfNomes.length) vigentes[v.id]=v.pdfNomes.map(nomeIgual); });
+  const meus=(await todos("pdfs")).map(p=>nomeIgual(p.nome));
+  let enviados=0, presos=0, falhou=false;
+  for(const vendaId of [...new Set(pdfs.map(p=>p.vendaId))]){
+    let casa=await nomesNaCasa(vendaId); if(!casa){ falhou=true; continue; }
+    const conferidos=[];
+    for(const p of pdfs.filter(x=>x.vendaId===vendaId)){
+      const nome=nomeIgual(p.nome), conf=/ - CONFER[ÊE]NCIA /.test(p.nome), tipo=conf||/ - COMPLETO - /.test(p.nome)?"completo":"prestador";
+      if(casa[tipo].includes(nome)||(!conf&&vigentes[p.vistId]&&!vigentes[p.vistId].includes(nome))){ conferidos.push(p); continue; }
+      if(casa[tipo].some(n=>!meus.includes(n))){ presos++; continue; }
+      const r=await CTX.api({action:"vistoriaEnviar",pageId:vendaId,tipo,filename:p.nome,mimeType:"application/pdf",dataBase64:await paraB64(p.blob),
+        opId:"rec_"+String(p.id).replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36)},240000);
+      if(!r||!r.ok){ falhou=true; continue; }
+      const depois=await nomesNaCasa(vendaId);
+      if(!depois){ falhou=true; break; }
+      if(!depois[tipo].includes(nome)||casa[tipo].some(n=>!depois[tipo].includes(n))){
+        _recFeito=true; toast("Vistoria: um PDF sumiu da casa. Parei o reenvio — avise o escritório."); return; }
+      casa=depois; enviados++; conferidos.push(p);
+    }
+    for(const p of conferidos){ p.conferido=true; await gravarDB("pdfs",p); }
+  }
+  _recFeito=!falhou;
+  if(enviados) toast(enviados+" PDF(s) de vistoria que faltavam foram salvos na casa ✓");
+  if(presos) toast("Vistoria: "+presos+" PDF(s) precisam de conferência — avise o escritório.");
+}
 let _sinc=false;
 async function sincronizar(ctx){
   if(ctx&&(ctx.api||ctx.toast)) CTX=Object.assign({},CTX||{},ctx);
@@ -853,13 +894,13 @@ async function sincronizar(ctx){
   if(navigator.onLine&&CTX&&CTX.api){ nuvemAgendar(3000); setTimeout(ckFlush,3500); }   // 06/11
   if(_sinc||!navigator.onLine||!CTX||!CTX.api) return; _sinc=true;
   let fila=[]; try{ fila=await todos("envios"); }catch(e){ _sinc=false; return; }
-  if(!fila.length){ _sinc=false; return; } let ok=0, erro="";
+  if(!fila.length){ try{ await recuperarPdfs(); }catch(e){} _sinc=false; return; } let ok=0, erro="";
   try{
     for(const en of fila.sort((a,b)=>String(a.criadoEm).localeCompare(String(b.criadoEm)))){
       const pdf=await pegar("pdfs",en.pdfId); if(!pdf){ await apagar("envios",en.id); continue; }
       let r=null, nv=null; try{ nv=await enviarNovo(en,pdf); }catch(e){ nv=null; }
       if(nv&&!nv.usarAntigo) r=nv;
-      else if(nv) try{ r=await CTX.api({action:"vistoriaEnviar",pageId:en.vendaId,tipo:en.tipo,filename:en.filename,mimeType:"application/pdf",dataBase64:await paraB64(pdf.blob),opId:en.opId,substituir:en.substituir||undefined},240000); }catch(e){ r=null; }
+      else if(nv) try{ r=await CTX.api({action:"vistoriaEnviar",pageId:en.vendaId,tipo:en.tipo,filename:en.filename,mimeType:"application/pdf",dataBase64:await paraB64(pdf.blob),opId:en.opId,substituir:substNovo(en)},240000); }catch(e){ r=null; }
       if(r&&r.ok){ ok++; await apagar("envios",en.id); pdf.enviado=true; await gravarDB("pdfs",pdf);
         const resto=(await todos("envios")).filter(x=>x.vistId===en.vistId);
         if(!resto.length){ const v=await pegar("vist",en.vistId); if(v){ v.status="enviada"; v.atualizadoEm=new Date().toISOString(); v.nuvemPend=true; await gravarDB("vist",v);

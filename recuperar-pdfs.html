@@ -20,9 +20,10 @@
 </head>
 <body>
 <h1>Recuperar PDFs de vistoria</h1>
-<div class="info">Esta página só <b>lê</b> o que está guardado neste aparelho, neste navegador. Não apaga nem altera nada.
+<div class="info">Esta página mostra os PDFs guardados neste aparelho, neste navegador. Não apaga nada. O botão <b>Enviar o que falta</b> anexa na casa só os PDFs que não estão lá.
 Abra-a no mesmo celular e no mesmo navegador em que a vistoria foi feita.</div>
 <div id="st" class="info">Procurando…</div>
+<div id="envio"></div>
 <div id="acoes"></div>
 <div id="lista"></div>
 <script>
@@ -109,8 +110,76 @@ Abra-a no mesmo celular e no mesmo navegador em que a vistoria foi feita.</div>
         };
       }
       desenhar();
+      if(PDFS.length) botaoEnvio();
     });
   }).catch(function(e){ msg("Não consegui ler o banco: "+esc(e&&e.message||e),"am"); });
+
+/* ---------------- enviar para a casa o que falta (14/12/2026) ---------------- */
+var API="https://script.google.com/macros/s/AKfycbyoEOQfmuuN_jG817TeDK_aVMv6BiD6WFv61ZkgulUQBgYfxxyYPttzv1AMH2PcmZ31Jw/exec";
+function sessao(){ try{ return JSON.parse(localStorage.getItem("morais_sessao")||sessionStorage.getItem("morais_sessao")||"null"); }catch(e){ return null; } }
+function api(corpo){
+  var ctl=new AbortController(), tm=setTimeout(function(){ ctl.abort(); },240000);
+  return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({token:sessao().token},corpo)),signal:ctl.signal})
+    .then(function(r){ return r.text(); }).then(function(t){ clearTimeout(tm); return JSON.parse(t); });
+}
+function b64(blob){ return new Promise(function(ok,er){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(",")[1]||""); }; r.onerror=function(){ er(r.error); }; r.readAsDataURL(blob); }); }
+var igual=function(n){ return String(n||"").slice(0,180).normalize("NFC"); };
+function marcar(id){
+  return abrirDB().then(function(db){ return new Promise(function(ok){
+    var t=db.transaction("pdfs","readwrite"), s=t.objectStore("pdfs"), q=s.get(id);
+    q.onsuccess=function(){ var p=q.result; if(p){ p.conferido=true; s.put(p); } };
+    t.oncomplete=t.onerror=t.onabort=function(){ db.close(); ok(); };
+  }); });
+}
+function nomesNaCasa(vendaId){
+  return api({action:"vistoriaArquivos",pageId:vendaId}).then(function(r){
+    if(!r||!r.ok) throw new Error((r&&r.erro)||"sem resposta");
+    var nomes=function(l){ return (l||[]).map(function(f){ return igual(f.nome); }); };
+    return {completo:nomes(r.completo),prestador:nomes(r.prestador)};
+  });
+}
+async function enviarFaltantes(diz){
+  var db=await abrirDB(), vist=await todos(db,"vist"); db.close();
+  var vigentes={}; vist.forEach(function(v){ if(v.pdfNomes&&v.pdfNomes.length) vigentes[v.id]=v.pdfNomes.map(igual); });
+  var casas={}; PDFS.forEach(function(p){ if(p.enviado) (casas[p.vendaId]=casas[p.vendaId]||[]).push(p); });
+  var enviados=0, jaEstavam=0, antigos=0, falhas=[], ids=Object.keys(casas);
+  for(var i=0;i<ids.length;i++){
+    var vendaId=ids[i], casa=await nomesNaCasa(vendaId), conferidos=[];
+    var meus=casas[vendaId].map(function(p){ return igual(p.nome); });
+    for(var k=0;k<casas[vendaId].length;k++){
+      var p=casas[vendaId][k], nome=igual(p.nome), conf=/ - CONFER[ÊE]NCIA /.test(p.nome);
+      diz("Casa "+(i+1)+" de "+ids.length+": "+esc(p.nome));
+      var tipo=(conf||/ - COMPLETO - /.test(p.nome))?"completo":"prestador";
+      if(casa[tipo].indexOf(nome)>=0){ jaEstavam++; conferidos.push(p.id); continue; }
+      if(!conf&&vigentes[p.vistId]&&vigentes[p.vistId].indexOf(nome)<0){ antigos++; conferidos.push(p.id); continue; }   // versão que foi substituída
+      /* só envia se tudo o que já está na coluna também existe neste aparelho: se algo sair, dá para repor */
+      if(casa[tipo].some(function(n){ return meus.indexOf(n)<0; })){ falhas.push(p.nome+" (a casa tem arquivo que não está neste aparelho; avise o responsável)"); continue; }
+      var r=await api({action:"vistoriaEnviar",pageId:vendaId,tipo:tipo,filename:p.nome,mimeType:"application/pdf",dataBase64:await b64(p.blob),
+                       opId:"rec_"+String(p.id).replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36)});
+      if(!r||!r.ok){ falhas.push(p.nome+" ("+((r&&r.erro)||"sem resposta")+")"); continue; }
+      var depois=await nomesNaCasa(vendaId);
+      if(depois[tipo].indexOf(nome)<0||casa[tipo].some(function(n){ return depois[tipo].indexOf(n)<0; })) throw new Error("um arquivo sumiu da casa depois do envio. Guarde os PDFs deste aparelho e avise o responsável.");
+      casa=depois; enviados++; conferidos.push(p.id);
+    }
+    for(var m=0;m<conferidos.length;m++) await marcar(conferidos[m]);
+  }
+  return {enviados:enviados,jaEstavam:jaEstavam,antigos:antigos,falhas:falhas};
+}
+function botaoEnvio(){
+  var E=document.getElementById("envio"), s=sessao();
+  if(!(s&&s.token)){ E.innerHTML="<div class='info am'>Para enviar o que falta, <a href='/PORTAL-MORAIS/login.html'>entre no portal</a> neste endereço e volte aqui.</div>"; return; }
+  E.innerHTML="<div class='info'><button id='env'>Enviar o que falta para a casa</button><div id='env-st'></div></div>";
+  var b=document.getElementById("env"), out=document.getElementById("env-st");
+  b.onclick=function(){
+    b.disabled=true; var diz=function(t){ out.innerHTML=t; };
+    diz("Conferindo…");
+    enviarFaltantes(diz).then(function(r){
+      diz("<b>"+r.enviados+" enviado(s)</b> · "+r.jaEstavam+" já estavam na casa"+(r.antigos?" · "+r.antigos+" versão(ões) antiga(s) ignorada(s)":"")+
+          (r.falhas.length?"<br><b>Não enviados:</b> "+r.falhas.map(esc).join("<br>")+"<br>Toque de novo para tentar.":"<br>Tudo conferido ✓"));
+      b.disabled=false;
+    }).catch(function(e){ diz("<b>Parei:</b> "+esc(e&&e.message||e)); b.disabled=false; });
+  };
+}
 })();
 </script>
 </body>
