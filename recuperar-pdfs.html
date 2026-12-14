@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recuperar PDFs de vistoria</title>
+<style>
+  body{font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;padding:16px;background:#eef3f5;color:#1b2b34}
+  h1{font-size:20px;margin:0 0 6px}
+  .info{background:#fff;border:1px solid #c9d6dc;border-radius:10px;padding:12px 14px;margin:10px 0}
+  .am{background:#fff4d6;border-color:#c98a00;color:#3b2a00}
+  .ok{background:#e4f4e8;border-color:#2f6b3b}
+  .lin{background:#fff;border:1px solid #c9d6dc;border-radius:10px;padding:10px 12px;margin:8px 0}
+  .lin b{display:block;word-break:break-word}
+  .lin span{display:block;font-size:13px;color:#4b6270}
+  button{min-height:44px;padding:10px 14px;margin:8px 8px 0 0;border:0;border-radius:8px;font:inherit;font-weight:700;background:#1f4e6b;color:#fff;cursor:pointer}
+  button.sec{background:#fff;color:#1f4e6b;border:1px solid #1f4e6b}
+</style>
+</head>
+<body>
+<h1>Recuperar PDFs de vistoria</h1>
+<div class="info">Esta página só <b>lê</b> o que está guardado neste aparelho, neste navegador. Não apaga nem altera nada.
+Abra-a no mesmo celular e no mesmo navegador em que a vistoria foi feita.</div>
+<div id="st" class="info">Procurando…</div>
+<div id="acoes"></div>
+<div id="lista"></div>
+<script>
+(function(){
+  "use strict";
+  var st=document.getElementById("st"), L=document.getElementById("lista"), A=document.getElementById("acoes");
+  var PDFS=[];
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function msg(t,cls){ st.className="info"+(cls?" "+cls:""); st.innerHTML=t; }
+
+  /* Abre o banco SEM criá-lo: se não existir, onupgradeneeded aborta e o resultado é null. */
+  function abrirDB(){
+    return new Promise(function(ok,er){
+      if(!window.indexedDB){ er(new Error("Este navegador não tem IndexedDB.")); return; }
+      function abrir(){
+        var novo=false, r;
+        try{ r=indexedDB.open("morais_vistorias"); }catch(e){ er(e); return; }
+        r.onupgradeneeded=function(){ novo=true; try{ r.transaction.abort(); }catch(e){} };
+        r.onerror=function(){ if(novo) ok(null); else er(r.error||new Error("Erro ao abrir o banco.")); };
+        r.onblocked=function(){ er(new Error("O banco está bloqueado por outra aba. Feche as outras abas do portal e tente de novo.")); };
+        r.onsuccess=function(){ ok(r.result); };
+      }
+      if(indexedDB.databases){
+        indexedDB.databases().then(function(l){
+          if(!(l||[]).some(function(d){ return d && d.name==="morais_vistorias"; })) ok(null); else abrir();
+        },abrir);
+      } else abrir();
+    });
+  }
+  function todos(db,s){
+    return new Promise(function(ok){
+      if(!db.objectStoreNames.contains(s)){ ok([]); return; }
+      try{
+        var q=db.transaction(s,"readonly").objectStore(s).getAll();
+        q.onsuccess=function(){ ok(q.result||[]); };
+        q.onerror=function(){ ok([]); };
+      }catch(e){ ok([]); }
+    });
+  }
+  function tam(n){ n=Number(n)||0; return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"; }
+  function data(s){ try{ var d=new Date(s); return isNaN(d)?"":d.toLocaleString("pt-BR"); }catch(e){ return ""; } }
+
+  function baixar(blob,nome){
+    var u=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=u; a.download=nome||"vistoria.pdf"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },60000);
+  }
+  function compartilhar(p){
+    var f; try{ f=new File([p.blob],p.nome||"vistoria.pdf",{type:"application/pdf"}); }catch(e){ baixar(p.blob,p.nome); return; }
+    if(navigator.canShare && navigator.canShare({files:[f]}) && navigator.share){
+      navigator.share({files:[f],title:p.nome||"Vistoria"}).catch(function(){});
+    } else baixar(p.blob,p.nome);
+  }
+
+  function desenhar(){
+    PDFS.sort(function(a,b){ return String(b.criadoEm).localeCompare(String(a.criadoEm)); });
+    L.innerHTML=PDFS.map(function(p,i){
+      return "<div class='lin'><b>"+esc(p.nome||("PDF "+p.id))+"</b>"+
+        "<span>"+esc(data(p.criadoEm))+" · "+tam(p.blob&&p.blob.size)+" · "+(p.enviado?"✓ já enviado para a casa":"⏳ NÃO enviado ainda")+"</span>"+
+        "<button data-a='c' data-i='"+i+"'>Compartilhar</button><button class='sec' data-a='b' data-i='"+i+"'>Baixar</button></div>";
+    }).join("");
+  }
+  L.onclick=function(ev){
+    var t=ev.target; if(!t||!t.getAttribute) return;
+    var a=t.getAttribute("data-a"), p=PDFS[Number(t.getAttribute("data-i"))];
+    if(!p||!p.blob) return;
+    if(a==="c") compartilhar(p); else if(a==="b") baixar(p.blob,p.nome);
+  };
+
+  abrirDB().then(function(db){
+    if(!db){ msg("<b>Nenhum banco de vistorias neste aparelho/navegador.</b><br>Se a vistoria foi feita em outro celular, ou em outro navegador (ou pelo ícone na tela inicial, que no iPhone guarda dados separados), abra esta página lá.","am"); return; }
+    return Promise.all([todos(db,"pdfs"),todos(db,"vist"),todos(db,"envios")]).then(function(r){
+      PDFS=r[0].filter(function(p){ return p && p.blob; });
+      var vist=r[1], env=r[2];
+      db.close();
+      if(!PDFS.length){ msg("O banco existe, mas <b>não há PDFs</b> nele. Vistorias: "+vist.length+" · fila de envio: "+env.length+".","am"); }
+      else msg("<b>"+PDFS.length+" PDF(s) encontrados neste aparelho.</b> Compartilhe cada um (WhatsApp, e-mail, Arquivos) para guardar fora daqui. Vistorias: "+vist.length+" · fila de envio: "+env.length+".","ok");
+      if(vist.length || env.length){
+        A.innerHTML="<button class='sec' id='bj'>Baixar dados das vistorias (backup .json)</button>";
+        document.getElementById("bj").onclick=function(){
+          var txt=JSON.stringify({vistorias:vist,fila:env},function(k,v){ return (v instanceof Blob)?("[arquivo "+v.size+" bytes]"):v; },2);
+          baixar(new Blob([txt],{type:"application/json"}),"vistorias-backup.json");
+        };
+      }
+      desenhar();
+    });
+  }).catch(function(e){ msg("Não consegui ler o banco: "+esc(e&&e.message||e),"am"); });
+})();
+</script>
+</body>
+</html>
