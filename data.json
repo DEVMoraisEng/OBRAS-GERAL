@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T16:06:56.783079+00:00",
+ "updated_at": "2026-12-14T16:12:09.676453+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -9361,7 +9361,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-11-18\",\"acc\":5,\"ret\":\"2026-11-18\",\"trav\":\"2026-11-23\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T18:26:40.128Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 3,
    "apta_desde": "2026-11-18"
   },
   {
@@ -9401,7 +9401,7 @@
    "contador": "{\"a\":{\"ini\":\"2026-10-26\",\"acc\":22,\"ret\":\"2026-10-26\",\"trav\":\"2026-11-17\"},\"r\":{\"ini\":\"2026-12-01\",\"acc\":0,\"ret\":\"2026-12-01\",\"trav\":null},\"em\":\"2026-12-11T18:26:48.980Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
-   "vist_prestador": 1,
+   "vist_prestador": 4,
    "apta_desde": "2026-10-26"
   },
   {
