@@ -78,7 +78,8 @@ const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","
   "vistNuvemSalvar","vistNuvemLista","vistNuvemAbrir","vistNuvemFoto","vistNuvemCheck","vistNuvemApagar",   // vistoria na nuvem (0051): ligar as seis juntas
   "mapaDados",     // 15/12 (0082): documentos e vendas lidos do banco na hora, no lugar dos do data.json
   "mapaDocUpdate","mapaVendaUpdate",     // 15/12 (0083): Status da obra e Entrega gravam pelo programa novo
-  "mapaBoot"]);   // 15/12 (0084): permissões e opções das colunas pelo programa novo
+  "mapaBoot",     // 15/12 (0084): permissões e opções das colunas pelo programa novo
+  "obraProprietario"]);   // 15/12: card do proprietário (já em novo no portal; aqui ia direto ao Apps Script da LEITURA)
 let _ogLigadas=null;
 function ogLigadas(){
   if(!_ogLigadas) _ogLigadas=(async()=>{
@@ -125,7 +126,8 @@ const API_LEITURA="https://script.google.com/macros/s/AKfycbwvMnVHZd7y5k-GP8_Dg9
 async function apiLeitura(payload,ms){
   if(!S||!S.token) return {ok:false,erro:"SEM_LOGIN"};
   const ctrl=new AbortController(), tm=setTimeout(()=>ctrl.abort(),ms||45000);
-  try{ const r=await fetch(API_LEITURA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({token:S.token},payload)),signal:ctrl.signal});
+  try{ const nv=await acaoNovo(payload,ctrl.signal); if(nv) return nv;   /* 15/12: programa novo quando a chave mandar */
+    const r=await fetch(API_LEITURA,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({token:S.token},payload)),signal:ctrl.signal});
     return JSON.parse(await r.text()); }
   catch(e){ return {ok:false,erro:navigator.onLine?"sem resposta":"sem internet"}; }
   finally{ clearTimeout(tm); }
