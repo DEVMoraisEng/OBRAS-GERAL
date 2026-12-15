@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T13:14:47.391957+00:00",
+ "updated_at": "2026-12-15T13:29:11.253463+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -9878,7 +9878,7 @@
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": "▸ 04/11/2026 15:30 · Caio Araujo\nSolicitado atualização.",
-   "contador": "{\"a\":{\"ini\":\"2026-10-29\",\"acc\":8,\"ret\":\"2026-10-29\",\"trav\":\"2026-11-06\"},\"r\":{},\"em\":\"2026-11-06T14:56:37.222Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-10-29\",\"acc\":8,\"ret\":\"2026-10-29\",\"trav\":\"2026-11-06\"},\"r\":{\"ini\":\"2026-11-13\",\"acc\":0,\"ret\":\"2026-11-13\",\"trav\":null},\"em\":\"2026-12-15T13:24:07.102Z\",\"por\":\"felipe berçan\"}",
    "data_entrega": "2026-11-27",
    "vist_completo": 1,
    "vist_prestador": 2,
