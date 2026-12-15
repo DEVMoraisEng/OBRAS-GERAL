@@ -21,6 +21,7 @@ class Servidor:
     """Worker + Storage de mentira. modo_iniciar: ok | desligado | 401 | 500 | queda | eco (ok com substituir:true)."""
     def __init__(self):
         self.modo_iniciar = "ok"
+        self.reenviar = True          # chave vistoriaReenviar ligada
         self.concluir_falhas = []     # status a devolver antes do 200
         self.iniciados, self.puts, self.concluidos = [], [], []
 
@@ -42,6 +43,8 @@ class Servidor:
             if m == "eco" and corpo.get("substituir"):
                 r["substituir"] = True
             return route.fulfill(status=200, json=r)
+        if url.endswith("/api/acoes/ligadas"):
+            return route.fulfill(status=200, json={"ok": True, "acoes": ["upload"] + (["vistoriaReenviar"] if self.reenviar else [])})
         if url.endswith("/api/upload/concluir"):
             self.concluidos.append(json.loads(req.post_data))
             if self.concluir_falhas:
@@ -288,3 +291,9 @@ def test_enviar_o_que_falta_desligado_vai_pelo_apps_script(navegador):
     r = recuperar(navegador, srv)
     assert r["apps"] == 1 and srv.puts == []
     assert r["pdfs"] == [{"conferido": True, "blob": True}]
+
+
+def test_enviar_o_que_falta_chave_desligada_fica_no_apps_script(navegador):
+    srv = Servidor(); srv.reenviar = False
+    r = recuperar(navegador, srv)
+    assert r["apps"] == 1 and srv.iniciados == [] and srv.puts == []

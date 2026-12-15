@@ -861,7 +861,15 @@ const tipoPdf=p=>/ - CONFER[ÊE]NCIA /.test(p.nome)||/ - COMPLETO - /.test(p.nom
 /* 15/12: o reenvio da conferência vai pelo programa novo (o mesmo envio da fila, sem "substituir", andamento só na
    memória e nada sai do aparelho); se o caminho novo recusar ou não subir o arquivo, vai pelo Apps Script como antes.
    Arquivo que já subiu e não concluiu NÃO vai ao Apps Script (sairia em dobro): fica para a próxima tentativa. */
+let _reenvNovo=null;   /* chave 'vistoriaReenviar' (PORTAL-API): desligada = o reenvio vai pelo Apps Script como antes */
+function reenvioNovoLigado(){
+  if(!_reenvNovo) _reenvNovo=(async()=>{ if(!noEnderecoNovo()||!tokenSessao()) return false;
+    try{ const r=await fetch("/api/acoes/ligadas",{headers:{"x-sessao":tokenSessao()},credentials:"same-origin",cache:"no-store",redirect:"manual"});
+      const j=await r.json(); return !!(j&&j.ok&&Array.isArray(j.acoes)&&j.acoes.includes("vistoriaReenviar")); }catch(e){ return false; } })();
+  return _reenvNovo;
+}
 async function reenviar(p,vendaId,tipo){
+  if(!(await reenvioNovoLigado())) return reenviarAntigo(p,vendaId,tipo);
   const en={id:"r_"+p.id,pdfId:p.id,vendaId,tipo,filename:p.nome,anteriores:[],lote:[p.nome]}, mem=async()=>{};
   for(let t=0;t<3;t++){
     let nv=null; try{ nv=await enviarNovo(en,p,mem); }catch(e){ nv=null; }
@@ -871,6 +879,9 @@ async function reenviar(p,vendaId,tipo){
     await new Promise(ok=>setTimeout(ok,1500*(t+1)));
   }
   if(en.up&&en.up.subiu) return {ok:false,erro:"envio pela metade; tente de novo daqui a pouco"};
+  return reenviarAntigo(p,vendaId,tipo);
+}
+async function reenviarAntigo(p,vendaId,tipo){
   return CTX.api({action:"vistoriaEnviar",pageId:vendaId,tipo,filename:p.nome,mimeType:"application/pdf",dataBase64:await paraB64(p.blob),
     opId:"rec_"+String(p.id).replace(/[^A-Za-z0-9_]/g,"").slice(-60)+"_"+Date.now().toString(36)},240000);
 }
