@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-15T17:44:00.524815+00:00",
+ "updated_at": "2026-12-15T17:57:07.389068+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
    "id": "42ac5ab532d38110abaaf31e0a883a8b",
    "endereco": "TB 14 QD 45 LT 20",
-   "ref": null,
+   "ref": "TC 108",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d3819aac28e8f1e1d0bcfd",
@@ -45,7 +45,7 @@
   {
    "id": "42ac5ab532d381509d02da7aafa66521",
    "endereco": "TB 14 QD 45 LT 09",
-   "ref": null,
+   "ref": "TC 103",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d38171a85ec23802880e8b",
@@ -85,7 +85,7 @@
   {
    "id": "42ac5ab532d3813b90acd315c0709331",
    "endereco": "TB 14 QD 45 LT 12",
-   "ref": null,
+   "ref": "TC 104",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d381198b4ffd46a342e435",
@@ -125,7 +125,7 @@
   {
    "id": "42ac5ab532d38103995de888bbdd235d",
    "endereco": "TB 14 QD 45 LT 17",
-   "ref": null,
+   "ref": "TC 106",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d38143b9b5c2558d46b1e1",
@@ -165,7 +165,7 @@
   {
    "id": "42ac5ab532d381dbae6ff77a65400319",
    "endereco": "TB 14 QD 45 LT 19",
-   "ref": null,
+   "ref": "TC 107",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d3816b9e22fdfc59acebd9",
@@ -205,7 +205,7 @@
   {
    "id": "42ac5ab532d381128224e91035377af2",
    "endereco": "TB 15 QD 45 LT 45",
-   "ref": null,
+   "ref": "TC 100",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d3815daa70e1cd242a78c0",
@@ -245,7 +245,7 @@
   {
    "id": "42ac5ab532d38168b2f5df0fa04fe77e",
    "endereco": "TB 14 QD 45 LT 14",
-   "ref": null,
+   "ref": "TC 105",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d381d2a257c5132154910c",
@@ -285,7 +285,7 @@
   {
    "id": "42ac5ab532d38101a52fc5ecb7c9f414",
    "endereco": "TB 15 QD 45 LT 42",
-   "ref": null,
+   "ref": "TC 99",
    "setor": "TERRABELA CERRADO",
    "cidade": "SENADOR CANEDO",
    "obra_id": "42ac5ab532d381c19132e3973d0c909b",
@@ -14385,6 +14385,26 @@
    "apta_desde": "2026-11-05"
   },
   {
+   "id": "33cc5ab532d38077abc9f8a0fe5dde04",
+   "endereco": "ATALANTA QD 01 LT 24",
+   "casa": 2,
+   "data_venda": "2026-12-15",
+   "eng": "Guilherme Gouveia",
+   "entregou_casa": "NÃO",
+   "processo_conforme": "NÃO",
+   "casa_apta_vistoria": "NÃO",
+   "agendou_pre_vistoria": "NÃO",
+   "data_pre_vistoria": null,
+   "reparos_pre_vistoria": "NÃO",
+   "conferencia": null,
+   "obs_conferencia": null,
+   "contador": null,
+   "data_entrega": null,
+   "vist_completo": 0,
+   "vist_prestador": 0,
+   "apta_desde": "2026-11-17"
+  },
+  {
    "id": "33cc5ab532d3801b91b1e37a3528c848",
    "endereco": "ATALANTA QD 01 LT 24",
    "casa": 1,
@@ -14466,6 +14486,70 @@
   }
  ],
  "snapshot_atual": {
+  "TC 108": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 20",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 103": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 09",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 104": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 12",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 106": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 17",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 107": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 19",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 100": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 15 QD 45 LT 45",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 105": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 14 QD 45 LT 14",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
+  "TC 99": {
+   "status": "nao_iniciado",
+   "prazo": null,
+   "endereco": "TB 15 QD 45 LT 42",
+   "setor": "TERRABELA CERRADO",
+   "habite": null,
+   "pv": {}
+  },
   "TC 98": {
    "status": "nao_iniciado",
    "prazo": null,
@@ -16530,6 +16614,70 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 108",
+   "endereco": "TB 14 QD 45 LT 20",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 103",
+   "endereco": "TB 14 QD 45 LT 09",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 104",
+   "endereco": "TB 14 QD 45 LT 12",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 106",
+   "endereco": "TB 14 QD 45 LT 17",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 107",
+   "endereco": "TB 14 QD 45 LT 19",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 100",
+   "endereco": "TB 15 QD 45 LT 45",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 105",
+   "endereco": "TB 14 QD 45 LT 14",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
+  {
+   "em": "2026-12-15T17:57:07.389068+00:00",
+   "ref": "TC 99",
+   "endereco": "TB 15 QD 45 LT 42",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "novo",
+   "para": "nao_iniciado"
+  },
   {
    "em": "2026-12-15T03:00:45.525799+00:00",
    "ref": "TC 66",
