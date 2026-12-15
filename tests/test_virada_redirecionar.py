@@ -24,7 +24,8 @@ NOME = "OBRAS-GERAL"
 PAGINA = "index.html"
 INIT = "localStorage.setItem('morais_sessao', JSON.stringify({token:'t',nome:'Teste',tipo:'ADM',acessos:[]}));"
 FILA = ("og_fila_v1", "[{\"id\":\"a\",\"payload\":{\"action\":\"medSalvar\"}}]")   # fila deste site com 1 item não enviado
-FORA = set()                                                                          # telas públicas: sem o script
+FORA = {"recuperar-pdfs.html"}   # sem o script: telas públicas e a recuperação dos PDFs de vistoria (14/12), que lê o
+#                                      IndexedDB da origem antiga e não pode ser levada ao endereço novo
 ANTIGO = "https://devmoraiseng.github.io"
 NOVO = "https://portal.moraisengenhariaeconstrucao.com"
 
