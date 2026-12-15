@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T00:12:25.687158+00:00",
+ "updated_at": "2026-12-15T03:00:45.525799+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -213,7 +213,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": null,
    "obra_finalizada": null,
    "data_inicio_obra": null,
@@ -293,7 +293,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": null,
    "obra_finalizada": null,
    "data_inicio_obra": null,
@@ -613,7 +613,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -653,7 +653,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -693,7 +693,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -733,7 +733,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -1613,7 +1613,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": null,
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -3253,7 +3253,7 @@
    "mestre": null,
    "eng": "João Marcos Vieira Cabral Menezes",
    "despachante": "YAN",
-   "previsao_inicio_obra": null,
+   "previsao_inicio_obra": "2027-01-01",
    "obra_iniciada": "NÃO",
    "obra_finalizada": "NÃO",
    "data_inicio_obra": null,
@@ -15033,7 +15033,7 @@
   },
   "TC 66": {
    "status": "habite_concluido",
-   "prazo": "a",
+   "prazo": "r",
    "endereco": "TB 19 QD 51 LT 15",
    "setor": "TERRABELA CERRADO",
    "habite": [
@@ -16530,6 +16530,14 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-15T03:00:45.525799+00:00",
+   "ref": "TC 66",
+   "endereco": "TB 19 QD 51 LT 15",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "prazo",
+   "para": "r"
+  },
   {
    "em": "2026-12-14T03:00:38.909035+00:00",
    "ref": "BR 10",
