@@ -75,7 +75,8 @@ function pintarUsuario(){
    gravação fica na fila do aparelho como hoje. Ligar/desligar: portal_api.acao_ligada (PORTAL-API 0046). */
 const OG_HOST_NOVO="portal.moraisengenhariaeconstrucao.com";
 const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","ocResponder","mapaVersao",
-  "vistNuvemSalvar","vistNuvemLista","vistNuvemAbrir","vistNuvemFoto","vistNuvemCheck","vistNuvemApagar"]);   // vistoria na nuvem (0051): ligar as seis juntas
+  "vistNuvemSalvar","vistNuvemLista","vistNuvemAbrir","vistNuvemFoto","vistNuvemCheck","vistNuvemApagar",   // vistoria na nuvem (0051): ligar as seis juntas
+  "mapaDados"]);   // 15/12 (0082): documentos e vendas lidos do banco na hora, no lugar dos do data.json
 let _ogLigadas=null;
 function ogLigadas(){
   if(!_ogLigadas) _ogLigadas=(async()=>{
@@ -325,19 +326,29 @@ function prepararDados(d){
 }
 function vendasPendentes(doc){ if(!doc) return []; return (VENDAS[N(doc.endereco)]||[]).filter(v=>POSITIVOS.indexOf(up(v.entregou_casa))<0); }
 let _ultimaPub=null;
+/* 15/12/26: no endereço novo, com a chave mapaDados ligada, documentos e vendas vêm do banco (o que foi gravado aparece
+   na hora, sem esperar o GitHub refazer o data.json). Notificações (eventos) continuam do data.json. Falhou = data.json. */
+async function dadosDoBanco(){
+  const ctrl=new AbortController(), tm=setTimeout(()=>ctrl.abort(),20000);
+  try{ const r=await acaoNovo({action:"mapaDados"},ctrl.signal); return (r&&r.ok&&Array.isArray(r.documentos)&&Array.isArray(r.vendas))?r:null; }
+  catch(e){ return null; }
+  finally{ clearTimeout(tm); }
+}
 async function carregarDados(silencioso){
   try{
-    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw 0;
-    const d=await r.json();
-    if(_ultimaPub&&d.updated_at===_ultimaPub&&silencioso) return;
-    _ultimaPub=d.updated_at; lsSet(K_DADOS,d); prepararDados(d); pintarTudo();
+    const [r,nv]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),dadosDoBanco()]); if(!r.ok) throw 0;
+    let d=await r.json();
+    if(nv) d=Object.assign({},d,{documentos:nv.documentos,vendas:nv.vendas,lido_banco:nv.lidoEm});
+    const marca=d.updated_at+"|"+(nv?JSON.stringify([nv.documentos,nv.vendas]):"");
+    if(_ultimaPub&&marca===_ultimaPub&&silencioso) return;
+    _ultimaPub=marca; lsSet(K_DADOS,d); prepararDados(d); pintarTudo();
   }catch(e){
     if(!DADOS){ const c=lsGet(K_DADOS,null); if(c){ prepararDados(c); pintarTudo(); } else if($("conteudo")) $("conteudo").innerHTML=`<div class="vazio">Sem internet e sem cópia guardada — abra uma vez com internet.</div>`; }
     const u=$("upd"); if(u&&!navigator.onLine) u.textContent="offline · "+u.textContent.replace(/^offline · /,"");
   }
 }
 function pintarAtualizado(){ const u=$("upd"); if(!u||!DADOS) return;
-  const d=new Date(DADOS.updated_at); u.textContent=(navigator.onLine?"":"offline · ")+"Atualizado: "+d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+  const d=new Date(DADOS.lido_banco||DADOS.updated_at); u.textContent=(navigator.onLine?"":"offline · ")+"Atualizado: "+d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }
 
 /* =====================================================================
  * NOTIFICAÇÕES — eventos que o fetch_notion.py registra a cada execução
