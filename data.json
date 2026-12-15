@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T14:05:20.672835+00:00",
+ "updated_at": "2026-12-15T14:27:00.802107+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8536,9 +8536,9 @@
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
-   "conferencia": "CONFERIDO OK",
+   "conferencia": "NECESSITA DE INTERVENÇÕES",
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-09-01\",\"acc\":104,\"ret\":\"2026-11-26\",\"trav\":\"2026-12-14\"},\"r\":{},\"em\":\"2026-12-14T14:12:13.430Z\",\"por\":\"Caio Araujo\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-09-01\",\"acc\":104,\"ret\":\"2026-12-15\",\"trav\":null},\"r\":{},\"em\":\"2026-12-15T14:19:38.661Z\",\"por\":\"Caio Araujo\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -8556,9 +8556,9 @@
    "agendou_pre_vistoria": "NÃO",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
-   "conferencia": "CONFERIDO OK",
+   "conferencia": "NECESSITA DE INTERVENÇÕES",
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-09-01\",\"acc\":104,\"ret\":\"2026-11-26\",\"trav\":\"2026-12-14\"},\"r\":{},\"em\":\"2026-12-14T14:12:09.795Z\",\"por\":\"Caio Araujo\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-09-01\",\"acc\":104,\"ret\":\"2026-12-15\",\"trav\":null},\"r\":{},\"em\":\"2026-12-15T14:19:35.559Z\",\"por\":\"Caio Araujo\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
