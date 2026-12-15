@@ -105,6 +105,48 @@ async function acaoNovo(payload,signal){
   return j;
 }
 /* ==== FIM PROGRAMA NOVO ==== */
+/* AO VIVO (15/12/2026, pedido do Morais): no endereço novo, quando alguém grava pelo portal (vendas, documentos, obras
+   ou o próprio mapa), o Worker avisa pelo Realtime do Supabase (canal "portal", sem dado nenhum) e o mapa relê na hora
+   documentos e vendas do banco (carregarDados), sem recarregar. Espera quem estiver digitando. A releitura de 2 min
+   fica como reserva (pega o que for mudado direto no Notion). Fora do endereço novo ou sem o Realtime: como antes. */
+let _ogAvT=0;
+function ogAoVivoAgendar(ms){
+  clearTimeout(_ogAvT);
+  _ogAvT=setTimeout(()=>{
+    if(document.hidden) return;                                   // o visibilitychange já relê ao voltar
+    const ae=document.activeElement;
+    if(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable)){ ogAoVivoAgendar(2500); return; }
+    carregarDados(true);
+  }, ms==null?700:ms);
+}
+async function ogAoVivo(){
+  if(location.hostname!==OG_HOST_NOVO||!S||!S.token) return;
+  let cfg=null;
+  try{ cfg=JSON.parse(sessionStorage.getItem("morais_aovivo")||"null"); }catch(e){}
+  if(!cfg){
+    try{
+      const r=await fetch("/api/acao/aoVivoConfig",{method:"POST",headers:{"X-Sessao":S.token,"Content-Type":"application/json"},
+                                                    body:"{}",credentials:"same-origin",cache:"no-store"});
+      const j=r.ok?await r.json():null;
+      if(j&&j.ok&&j.url&&j.anon) cfg={url:j.url,anon:j.anon,canal:j.canal||"portal"};
+    }catch(e){}
+    if(!cfg) return;
+    try{ sessionStorage.setItem("morais_aovivo",JSON.stringify(cfg)); }catch(e){}
+  }
+  await new Promise((ok,err)=>{
+    if(window.supabase&&window.supabase.createClient) return ok();
+    const sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+    sc.onload=ok; sc.onerror=err; document.head.appendChild(sc);
+  }).catch(()=>null);
+  if(!(window.supabase&&window.supabase.createClient)) return;
+  const sb=window.supabase.createClient(cfg.url,cfg.anon,{auth:{persistSession:false,autoRefreshToken:false}});
+  sb.channel(cfg.canal).on("broadcast",{event:"mudou"},msg=>{
+    const d=(msg&&msg.payload)||{};
+    if(["vendas","documentos","obras","mapa"].indexOf(d.tela)>=0) ogAoVivoAgendar();
+  }).subscribe();
+  window._ogAoVivo=sb;
+}
 /* ---------------- chamada ao Apps Script (com fila offline) ---------------- */
 async function api(payload,ms){
   if(!S||!S.token) return {ok:false,erro:"SEM_LOGIN"};
@@ -1823,6 +1865,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if($("sol")) carregarSols();
   carregarContratos();
   setInterval(()=>{ if(!document.hidden) carregarDados(true); },120000);          // quase ao vivo: relê o data.json a cada 2 min
+  ogAoVivo();
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ sincronizar(); carregarDados(true); carregarContratos(); if(!INDICE) carregarMedicoes(); else if($("med")) carregarMedTodas(); if($("oc")) carregarOcs(); if($("sol")) carregarSols(); } });
   /* 04/11/26 — VOLTOU A INTERNET: primeiro sobe a fila do que foi feito offline
      (status, medições, entregas, observações), DEPOIS relê tudo — dados do mapa,
