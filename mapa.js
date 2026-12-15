@@ -79,7 +79,8 @@ const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","
   "mapaDados",     // 15/12 (0082): documentos e vendas lidos do banco na hora, no lugar dos do data.json
   "mapaDocUpdate","mapaVendaUpdate",     // 15/12 (0083): Status da obra e Entrega gravam pelo programa novo
   "mapaBoot",     // 15/12 (0084): permissões e opções das colunas pelo programa novo
-  "obraProprietario"]);   // 15/12: card do proprietário (já em novo no portal; aqui ia direto ao Apps Script da LEITURA)
+  "obraProprietario",   // 15/12: card do proprietário (já em novo no portal; aqui ia direto ao Apps Script da LEITURA)
+  "vistoriaDados","vistoriaArquivos"]);   // 15/12 (0087): formulário de vistoria lê a casa pelo programa novo (envio do PDF segue como está)
 let _ogLigadas=null;
 function ogLigadas(){
   if(!_ogLigadas) _ogLigadas=(async()=>{

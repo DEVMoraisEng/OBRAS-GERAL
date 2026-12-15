@@ -144,7 +144,9 @@ def test_chave_desligada_continua_no_apps_script(navegador):
     srv = Servidor(); srv.modo_iniciar = "desligado"
     r = rodar(navegador, NOVO, srv, envio())
     assert r["fila"] == [] and len(r["apps"]) == 1 and srv.puts == []
-    assert r["apps"][0]["substituir"] == envio()["substituir"], "Apps Script recebe o mesmo de hoje"
+    # 14/12 (d32383f): o Apps Script recebe o mesmo "substituir" do caminho novo (só a geração anterior, nunca os
+    # irmãos do lote); na primeira geração não troca nada
+    assert r["apps"][0]["substituir"] == [], "primeira geração não troca nada no Apps Script"
 
 
 def test_endereco_antigo_nem_tenta_o_worker(navegador):
