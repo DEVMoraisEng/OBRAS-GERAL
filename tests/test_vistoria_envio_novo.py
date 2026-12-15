@@ -230,3 +230,61 @@ def test_worker_fora_do_ar_tenta_depois_e_desiste_para_o_apps_script(navegador):
         assert r["fila"] == [] and len(r["apps"]) == 1 and srv.puts == []
     finally:
         ctx.close()
+
+
+# 15/12: "Enviar o que falta" (recuperarPdfs) pelo programa novo. O PDF está no aparelho, já marcado como enviado,
+# mas não está na casa. O caminho novo sobe sem "substituir"; desligado, vai pelo Apps Script como antes.
+RECUPERAR = """async (modo) => {
+  window.CHAMADAS = [];
+  let naCasa = [];
+  const api = async (p) => { window.CHAMADAS.push(p);
+    if (p.action === 'vistoriaArquivos') return {ok: true, completo: naCasa.slice(), prestador: []};
+    if (p.action === 'vistoriaEnviar') { naCasa.push({nome: p.filename, url: 'u'}); return {ok: true}; }
+    return {ok: false, erro: 'BACKEND_OCUPADO'}; };
+  /* o Worker (0089) conta como salvo o PDF que o /api/upload concluiu e a fila ainda não levou ao Notion */
+  const f0 = window.fetch; window.fetch = async (u, o) => { const r = await f0(u, o);
+    if (String(u).endsWith('/api/upload/concluir') && r.ok) naCasa.push({nome: 'VISTORIA RUA A CS 1 - COMPLETO - 10-12-2026.pdf', url: ''});
+    return r; };
+  await Vistoria.sincronizar({api, toast: () => {}, sessao: {token: 'tk-teste', login: 'eng'}});
+  const d = await new Promise(ok => { const r = indexedDB.open('morais_vistorias', 1); r.onsuccess = () => ok(r.result); });
+  const pdfs = await new Promise(ok => { const q = d.transaction('pdfs').objectStore('pdfs').getAll(); q.onsuccess = () => ok(q.result); });
+  d.close();
+  return {apps: window.CHAMADAS.filter(c => c.action === 'vistoriaEnviar').length, pdfs: pdfs.map(p => ({conferido: !!p.conferido, blob: !!p.blob}))};
+}"""
+
+
+def recuperar(navegador, srv):
+    ctx, pg = abrir(navegador, NOVO, srv)
+    try:
+        e = envio()
+        pg.evaluate(SEMEAR.replace("enviado: false", "enviado: true"), [e, len(PDF)])
+        pg.evaluate("async () => { const d = await new Promise(ok => { const r = indexedDB.open('morais_vistorias', 1); r.onsuccess = () => ok(r.result); });"
+                    " await new Promise(ok => { const t = d.transaction('envios', 'readwrite'); t.objectStore('envios').clear(); t.oncomplete = ok; }); d.close(); }")
+        pg.evaluate("localStorage.setItem('morais_sessao', JSON.stringify({token: 'tk-teste'}))")
+        return pg.evaluate(RECUPERAR, "x")
+    finally:
+        ctx.close()
+
+
+def test_enviar_o_que_falta_pelo_caminho_novo_sem_substituir(navegador):
+    srv = Servidor()
+    r = recuperar(navegador, srv)
+    assert len(srv.iniciados) == 1 and srv.puts == [len(PDF)] and len(srv.concluidos) == 1
+    assert "substituir" not in srv.iniciados[0]
+    assert r["apps"] == 0, "nada pelo Apps Script"
+    assert r["pdfs"] == [{"conferido": True, "blob": True}], "conferido na casa e o PDF continua no aparelho"
+
+
+def test_enviar_o_que_falta_arquivo_subiu_sem_concluir_nao_vai_ao_apps_script(navegador):
+    srv = Servidor(); srv.concluir_falhas = [500, 500, 500, 500]
+    r = recuperar(navegador, srv)
+    assert srv.puts == [len(PDF)], "sobe uma vez só"
+    assert r["apps"] == 0, "subiu e não concluiu: não manda em dobro pelo Apps Script"
+    assert r["pdfs"] == [{"conferido": False, "blob": True}]
+
+
+def test_enviar_o_que_falta_desligado_vai_pelo_apps_script(navegador):
+    srv = Servidor(); srv.modo_iniciar = "desligado"
+    r = recuperar(navegador, srv)
+    assert r["apps"] == 1 and srv.puts == []
+    assert r["pdfs"] == [{"conferido": True, "blob": True}]
