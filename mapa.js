@@ -76,7 +76,8 @@ function pintarUsuario(){
 const OG_HOST_NOVO="portal.moraisengenhariaeconstrucao.com";
 const OG_ACOES_NOVO=new Set(["medLista","medSalvar","ocLista","ocSolicitacoes","ocResponder","mapaVersao",
   "vistNuvemSalvar","vistNuvemLista","vistNuvemAbrir","vistNuvemFoto","vistNuvemCheck","vistNuvemApagar",   // vistoria na nuvem (0051): ligar as seis juntas
-  "mapaDados"]);   // 15/12 (0082): documentos e vendas lidos do banco na hora, no lugar dos do data.json
+  "mapaDados",     // 15/12 (0082): documentos e vendas lidos do banco na hora, no lugar dos do data.json
+  "mapaDocUpdate","mapaVendaUpdate"]);   // 15/12 (0083): Status da obra e Entrega gravam pelo programa novo
 let _ogLigadas=null;
 function ogLigadas(){
   if(!_ogLigadas) _ogLigadas=(async()=>{
