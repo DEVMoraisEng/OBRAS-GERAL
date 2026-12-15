@@ -303,13 +303,17 @@ const EDIT=[
   {k:"data_termino_obra",l:"Data de término",tipo:"date"}
 ];
 /* edição feita aqui vale na tela até o data.json publicado já trazê-la */
-function aplicarEdicoes(docs,publicadoEm){
+function aplicarEdicoes(docs,publicadoEm,doBanco){
   const ed=lsGet(K_EDITS,{}), pub=Date.parse(publicadoEm||0)||0; let mudou=false;
   Object.keys(ed).forEach(chave=>{
     const e=ed[chave];
-    if(pub&&pub>e.t+3*60*1000){ delete ed[chave]; mudou=true; return; }       // o site já publicou depois: vale o do Notion
+    /* 15/12/26: com os dados do banco, a edição sai quando o banco já traz o valor (a gravação pelo Apps Script chega
+       ao banco pelo espelho, que pode levar mais que o data.json); sem o banco, como antes, pela hora do data.json */
+    if(!doBanco&&pub&&pub>e.t+3*60*1000){ delete ed[chave]; mudou=true; return; }       // o site já publicou depois: vale o do Notion
     if(Date.now()-e.t>24*3600*1000){ delete ed[chave]; mudou=true; return; }
-    const d=(e.alvo==="v"?(vendasLista||[]):docs).find(x=>x.id===e.id); if(d) d[e.k]=e.v;
+    const d=(e.alvo==="v"?(vendasLista||[]):docs).find(x=>x.id===e.id);
+    if(doBanco&&d&&String(d[e.k]==null?"":d[e.k])===String(e.v==null?"":e.v)){ delete ed[chave]; mudou=true; return; }
+    if(d) d[e.k]=e.v;
   });
   if(mudou) lsSet(K_EDITS,ed);
 }
@@ -320,7 +324,7 @@ let DADOS=null, DOCS=[], VENDAS={};
 function prepararDados(d){
   DADOS=d; const docs=(d.documentos||[]).map(x=>Object.assign({},x));
   vendasLista=(d.vendas||[]).map(x=>Object.assign({},x));
-  aplicarEdicoes(docs,d.updated_at);
+  aplicarEdicoes(docs,d.updated_at,!!d.lido_banco);
   DOCS=INDICE?docs:docs.filter(CFG.filtro);
   VENDAS={}; vendasLista.forEach(v=>{ const k=N(v.endereco); if(k) (VENDAS[k]=VENDAS[k]||[]).push(v); });
 }
