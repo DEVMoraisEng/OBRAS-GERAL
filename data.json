@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T18:27:08.175051+00:00",
+ "updated_at": "2026-12-15T18:44:13.409253+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -11050,7 +11050,7 @@
    "casa": 1,
    "data_venda": "2026-09-21",
    "eng": "Guilherme Gouveia",
-   "entregou_casa": "NÃO",
+   "entregou_casa": "SIM",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "SIM",
@@ -11059,7 +11059,7 @@
    "conferencia": null,
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-11-11\",\"acc\":8,\"ret\":\"2026-11-11\",\"trav\":\"2026-11-19\"},\"r\":{\"ini\":\"2026-11-19\",\"ret\":\"2026-11-19\",\"acc\":11,\"trav\":\"2026-11-30\"},\"em\":\"2026-11-30T14:42:35.160Z\",\"por\":\"Guilherme Gouveia\"}",
-   "data_entrega": null,
+   "data_entrega": "2026-12-07",
    "vist_completo": 1,
    "vist_prestador": 4,
    "apta_desde": "2026-11-11"
