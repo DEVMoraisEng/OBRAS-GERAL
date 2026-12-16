@@ -6,11 +6,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # git push feito pelo robô do GitHub (GITHUB_TOKEN) NÃO dispara 'on: push': sem este bloco o site pararia de atualizar.
-  workflow_run:
-    workflows: ["Atualizar Dados e Publicar Site de Obra"]
-    types: [completed]
-    branches: [main]
+  # 16/12 (custo do Actions): o push do robô (GITHUB_TOKEN) não dispara 'on: push'; quem chama é o fetch_notion.yml,
+  # por workflow_dispatch, e só quando o data.json mudou (antes era a cada rodada, pelo workflow_run).
 
 permissions:
   contents: read
