@@ -48,7 +48,8 @@ def workflows_que_fazem_push():
         if f.name == "cloudflare.yml":
             continue
         t = f.read_text(encoding="utf-8")
-        if re.search(r"\bgit push\b", t):
+        # 16/12: o workflow que chama a Cloudflare ele mesmo (gh workflow run cloudflare.yml) não precisa do workflow_run
+        if re.search(r"\bgit push\b", t) and "gh workflow run cloudflare.yml" not in t:
             nomes.append(re.search(r"(?m)^name:\s*(.+?)\s*$", t).group(1).strip("\"'"))
     return nomes
 
