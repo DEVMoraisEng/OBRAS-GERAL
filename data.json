@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T13:45:49.585453+00:00",
+ "updated_at": "2026-12-16T14:01:53.270148+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8595,10 +8595,10 @@
    "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": null,
-   "reparos_pre_vistoria": "EXECUTANDO REPAROS",
+   "reparos_pre_vistoria": "SIM",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-11-25\",\"acc\":6,\"ret\":\"2026-11-25\",\"trav\":\"2026-12-01\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":0,\"ret\":\"2026-12-11\",\"trav\":null},\"em\":\"2026-12-11T18:26:44.914Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-11-25\",\"acc\":6,\"ret\":\"2026-11-25\",\"trav\":\"2026-12-01\"},\"r\":{\"ini\":\"2026-12-11\",\"acc\":5,\"ret\":\"2026-12-11\",\"trav\":\"2026-12-16\"},\"em\":\"2026-12-16T13:57:50.717Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 1,
    "vist_prestador": 4,
@@ -8880,7 +8880,7 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":9,\"ret\":\"2026-12-07\",\"trav\":\"2026-12-16\"},\"r\":{},\"em\":\"2026-12-16T11:39:35.222Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
-   "vist_completo": 0,
+   "vist_completo": 1,
    "vist_prestador": 0,
    "apta_desde": "2026-12-07"
   },
