@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T11:01:57.668079+00:00",
+ "updated_at": "2026-12-16T11:42:55.141196+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -8872,13 +8872,13 @@
    "eng": "João Marcos Vieira Cabral Menezes",
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
-   "casa_apta_vistoria": "NÃO",
-   "agendou_pre_vistoria": "NÃO",
+   "casa_apta_vistoria": "SIM",
+   "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": null,
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":0,\"ret\":\"2026-12-07\",\"trav\":null},\"r\":{},\"em\":\"2026-12-07T15:56:36.270Z\",\"por\":\"sistema\",\"origem\":\"atividade\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":9,\"ret\":\"2026-12-07\",\"trav\":\"2026-12-16\"},\"r\":{},\"em\":\"2026-12-16T11:39:35.222Z\",\"por\":\"João Marcos Vieira Cabral Menezes\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -15126,7 +15126,9 @@
     "2026-09-15",
     "MANHÃ"
    ],
-   "pv": {}
+   "pv": {
+    "2": ""
+   }
   },
   "TC 63": {
    "status": "fin_prazo",
@@ -16596,6 +16598,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-16T11:42:55.141196+00:00",
+   "ref": "TC 64",
+   "endereco": "TB 19 QD 51 LT 13",
+   "setor": "TERRABELA CERRADO",
+   "tipo": "pre_vistoria",
+   "casa": "2",
+   "data_pv": ""
+  },
   {
    "em": "2026-12-15T19:12:09.838228+00:00",
    "ref": "RV 3",
