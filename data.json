@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T11:43:19.473823+00:00",
+ "updated_at": "2026-12-17T14:12:44.800287+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -12492,13 +12492,13 @@
    "eng": "Isaac Natan",
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
-   "casa_apta_vistoria": "EXECUTANDO REPAROS",
+   "casa_apta_vistoria": "SIM",
    "agendou_pre_vistoria": "NÃO",
-   "data_pre_vistoria": null,
+   "data_pre_vistoria": "2026-12-17",
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":0,\"ret\":\"2026-12-02\",\"trav\":null},\"r\":{},\"em\":\"2026-12-14T11:36:58.599Z\",\"por\":\"Isaac Natan\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":15,\"ret\":\"2026-12-02\",\"trav\":\"2026-12-17\"},\"r\":{\"ini\":\"2026-12-17\",\"ret\":\"2026-12-17\",\"acc\":0,\"trav\":null},\"em\":\"2026-12-17T13:58:20.700Z\",\"por\":\"Isaac Natan\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
@@ -12518,7 +12518,7 @@
    "reparos_pre_vistoria": "NÃO",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":0,\"ret\":\"2026-12-07\",\"trav\":null},\"r\":{},\"em\":\"2026-12-14T11:38:13.409Z\",\"por\":\"Isaac Natan\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-07\",\"acc\":10,\"ret\":\"2026-12-17\",\"trav\":null},\"r\":{},\"em\":\"2026-12-17T13:57:55.303Z\",\"por\":\"Isaac Natan\"}",
    "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
