@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T14:28:42.462077+00:00",
+ "updated_at": "2026-12-17T14:57:52.989490+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -986,7 +986,7 @@
    "itbi_pago": "SIM",
    "registro_pago": "SIM",
    "projeto_feito": "NÃO",
-   "art_feita_paga": "NÃO",
+   "art_feita_paga": "SIM",
    "escritura_registrada": "NÃO",
    "certidao_lote": "INEXISTE",
    "contrato_mestre": "NÃO",
