@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T16:14:01.796224+00:00",
+ "updated_at": "2026-12-17T16:42:36.678630+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -10120,6 +10120,26 @@
    "obs_conferencia": null,
    "contador": null,
    "data_entrega": "2026-07-01",
+   "vist_completo": 0,
+   "vist_prestador": 0,
+   "apta_desde": null
+  },
+  {
+   "id": "33cc5ab532d380529475c38fdffd5076",
+   "endereco": "TB 17 QD 48 LT 38",
+   "casa": 1,
+   "data_venda": null,
+   "eng": "João Marcos Vieira Cabral Menezes",
+   "entregou_casa": "NÃO",
+   "processo_conforme": "NÃO",
+   "casa_apta_vistoria": "NÃO",
+   "agendou_pre_vistoria": "NÃO",
+   "data_pre_vistoria": null,
+   "reparos_pre_vistoria": "NÃO",
+   "conferencia": null,
+   "obs_conferencia": null,
+   "contador": null,
+   "data_entrega": null,
    "vist_completo": 0,
    "vist_prestador": 0,
    "apta_desde": null
