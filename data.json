@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T12:43:45.586424+00:00",
+ "updated_at": "2026-12-18T12:55:08.778055+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -12540,7 +12540,7 @@
    "obs_conferencia": null,
    "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":15,\"ret\":\"2026-12-02\",\"trav\":\"2026-12-17\"},\"r\":{\"ini\":\"2026-12-17\",\"ret\":\"2026-12-17\",\"acc\":0,\"trav\":null},\"em\":\"2026-12-17T13:58:20.700Z\",\"por\":\"Isaac Natan\"}",
    "data_entrega": null,
-   "vist_completo": 1,
+   "vist_completo": 2,
    "vist_prestador": 0,
    "apta_desde": "2026-12-02"
   },
