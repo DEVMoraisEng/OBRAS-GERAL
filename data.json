@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T16:57:44.128166+00:00",
+ "updated_at": "2026-12-18T17:13:16.407024+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -1134,9 +1134,9 @@
    "eng": "Isaac Natan",
    "despachante": null,
    "previsao_inicio_obra": "2026-12-01",
-   "obra_iniciada": "NÃO",
+   "obra_iniciada": "SIM",
    "obra_finalizada": "NÃO",
-   "data_inicio_obra": null,
+   "data_inicio_obra": "2026-12-10",
    "data_termino_obra": null,
    "agendou_habite_se": "NÃO",
    "aprovou_habite_se": "NÃO",
@@ -1214,9 +1214,9 @@
    "eng": "Isaac Natan",
    "despachante": null,
    "previsao_inicio_obra": "2026-12-07",
-   "obra_iniciada": "NÃO",
+   "obra_iniciada": "SIM",
    "obra_finalizada": "NÃO",
-   "data_inicio_obra": null,
+   "data_inicio_obra": "2026-12-10",
    "data_termino_obra": null,
    "agendou_habite_se": "NÃO",
    "aprovou_habite_se": "NÃO",
@@ -14683,7 +14683,7 @@
    "pv": {}
   },
   "FL 16": {
-   "status": "nao_iniciado",
+   "status": "em_andamento",
    "prazo": null,
    "endereco": "FL 29 QD 38 LT 12",
    "setor": "FLORENÇA",
@@ -14699,7 +14699,7 @@
    "pv": {}
   },
   "FL 15": {
-   "status": "nao_iniciado",
+   "status": "em_andamento",
    "prazo": null,
    "endereco": "FL 29 QD 38 LT 11",
    "setor": "FLORENÇA",
@@ -16648,6 +16648,24 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-18T17:13:16.407024+00:00",
+   "ref": "FL 16",
+   "endereco": "FL 29 QD 38 LT 12",
+   "setor": "FLORENÇA",
+   "tipo": "status",
+   "de": "nao_iniciado",
+   "para": "em_andamento"
+  },
+  {
+   "em": "2026-12-18T17:13:16.407024+00:00",
+   "ref": "FL 15",
+   "endereco": "FL 29 QD 38 LT 11",
+   "setor": "FLORENÇA",
+   "tipo": "status",
+   "de": "nao_iniciado",
+   "para": "em_andamento"
+  },
   {
    "em": "2026-12-18T16:57:44.128166+00:00",
    "ref": "FL 7",
