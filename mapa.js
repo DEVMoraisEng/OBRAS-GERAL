@@ -1042,8 +1042,8 @@ let OCS=lsGet(K_OCS,null), OC_ENG=lsGet("og_oc_eng",""), OC_VER_FEITAS=false, OC
 const ocAprovada=it=>String(it.aprovacao_mc||"").toUpperCase()==="APPROVED"&&(it.acao==="PARCELA"?ocFeita(it):!(it.acao==="APROVAR"&&it.resposta!=="SIM"&&!ocFeita(it)));
 const dtHora=v=>v?new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
 /* 17/11: na Rocha / VIDRO ALVES o que o engenheiro confere é a INSTALAÇÃO (não a entrega) */
-const OC_ACAO={APROVAR:{l:"instalação",d:"SIM aprova a OC no Mais Controle"},
-               PARCELA:{l:"serviço",d:"SIM passa a 2ª parcela para o próximo dia útil"}};
+const OC_ACAO={APROVAR:{l:"instalação",d:"LIBERAR aprova a OC no Mais Controle"},
+               PARCELA:{l:"serviço",d:"LIBERAR passa a 2ª parcela para o próximo dia útil"}};
 function ocDoc(it){ const k=endK(it.obra||""); return k?DOCS.find(d=>endK(d.endereco)===k)||null:null; }
 function ocEng(it){ const d=ocDoc(it); return (d&&d.eng)||"Sem engenheiro"; }
 const ocFeita=it=>it.robo_situacao==="FEITO";
@@ -1070,10 +1070,10 @@ function chipAprovMc(it){
   /* 17/11 (dono): a Rocha / VIDRO ALVES aprovada e sem lançamento ainda não voltou — mostra para onde ela vai */
   if(it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR") return `<span class="chip" style="background:#d9922b">⏳ vai para Aguardando aprovação</span><div class="quem">hoje está Aprovado no MC — o robô ajusta na próxima rodada</div>`;
   /* 18/12: Serralheria / Ideia — OC aprovada, 1ª parcela liberada; a 2ª espera o SIM */
-  if(it.aprovacao_mc==="APPROVED"&&it.acao==="PARCELA") return `<span class="chip" style="background:#d9922b">⏳ 2ª parcela espera o SIM</span><div class="quem">OC aprovada no MC${it.aprovado_em?" em "+esc(dtHora(it.aprovado_em)):""} · 1ª parcela liberada</div>`;
+  if(it.aprovacao_mc==="APPROVED"&&it.acao==="PARCELA") return `<span class="chip" style="background:#d9922b">⏳ 2ª parcela espera o LIBERAR</span><div class="quem">OC aprovada no MC${it.aprovado_em?" em "+esc(dtHora(it.aprovado_em)):""} · 1ª parcela liberada</div>`;
   const a=OC_APROV[String(it.aprovacao_mc||"").toUpperCase()]; if(!a) return "";
   if(it.aprovacao_mc==="APPROVED"&&it.aprovado_em) return `<span class="chip" style="background:${a[1]}">${a[0]}</span><div class="quem">aprovada em ${esc(dtHora(it.aprovado_em))}</div>`;
-  const dica=it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?' title="Sem lançamento: o robô volta para Aguardando aprovação até o SIM"':"";
+  const dica=it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?' title="Sem lançamento: o robô volta para Aguardando aprovação até o LIBERAR"':"";
   return `<span class="chip" style="background:${a[1]}"${dica}>${a[0]}</span>`+(it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?`<div class="quem">o robô volta para “Aguardando aprovação”</div>`:""); }
 function chipOcRobo(it){
   if(it.resposta!=="SIM") return it.robo_situacao==="FEITO"?`<span class="chip" style="background:#27a35e">✅ feito no MC</span>`:chipAprovMc(it);
@@ -1083,18 +1083,18 @@ function chipOcRobo(it){
   if(s==="SIMULADO") return `<span class="chip" style="background:#7c8ea0">🧪 robô em teste (não salva)</span><div class="quem">${m}${q}</div>`;
   return `<span class="chip" style="background:#d9922b">⏳ aguardando o robô</span>`;
 }
-/* 17/11 (dono): só SIM — o engenheiro só confirma quando a instalação / o serviço terminou; enquanto não termina,
+/* 18/12 (dono): na tela o botão chama LIBERAR (o valor gravado continua "SIM"). 17/11 (dono): só SIM — o engenheiro só confirma quando a instalação / o serviço terminou; enquanto não termina,
    a OC fica esperando. SIM por engano: "desfazer" (até o robô fazer no MC) manda NAO, que volta a esperar. */
 function botoesOc(it,pode){
   const r=it.resposta==="SIM"?"SIM":"", trava=ocFeita(it)||!pode;
   if(trava) return r?tagResp(r,it)+(it.respondido_por?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:""):`<span class="quem">${pode?"":"só engenheiros (OBRAS / DOCUMENTOS)"}</span>`;
-  if(r==="SIM") return `<div class="oc-bts"><span class="chip" style="background:#27a35e" title="Data em que o engenheiro marcou SIM">✓ SIM${it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`+
-    `<a href="#" class="oc-desf" onclick="MapaObras.ocResp('${esc(it.oc_id)}','NAO');return false" title="Marquei SIM por engano">desfazer</a></div>`+
+  if(r==="SIM") return `<div class="oc-bts"><span class="chip" style="background:#27a35e" title="Data em que o engenheiro liberou">✓ LIBERADO${it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`+
+    `<a href="#" class="oc-desf" onclick="MapaObras.ocResp('${esc(it.oc_id)}','NAO');return false" title="Liberei por engano">desfazer</a></div>`+
     (it.respondido_por?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:"");
-  return `<div class="oc-bts"><button type="button" class="bt bt-mini oc-sim" onclick="MapaObras.ocResp('${esc(it.oc_id)}','SIM')" title="${it.acao==="PARCELA"?"O serviço foi finalizado":"A instalação foi concluída"}">SIM</button></div>`+
+  return `<div class="oc-bts"><button type="button" class="bt bt-mini oc-sim" onclick="MapaObras.ocResp('${esc(it.oc_id)}','SIM')" title="${it.acao==="PARCELA"?"O serviço foi finalizado":"A instalação foi concluída"}">LIBERAR</button></div>`+
     (it.respondido_por&&it.resposta!=="NAO"?`<div class="quem">${esc(it.respondido_por)}${it.respondido_em?" · "+new Date(it.respondido_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`:"");
 }
-function tagResp(r,it){ return r==="SIM"?`<span class="chip" style="background:#27a35e">SIM${it&&it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`:"—"; }
+function tagResp(r,it){ return r==="SIM"?`<span class="chip" style="background:#27a35e">LIBERADO${it&&it.respondido_em?" · "+esc(dtHora(it.respondido_em)):""}</span>`:"—"; }
 function pintarOcs(){
   const box=$("oc"); if(!box) return;
   const nEl=$("oc-n");
@@ -1118,7 +1118,7 @@ function pintarOcs(){
   const barra=`<div class="med-barra"><label class="en-sel">👷 Engenheiro <select onchange="MapaObras.ocEng(this.value)"><option value="">Todos (${todas.length})</option>${engs.map(x=>`<option value="${esc(x.e)}" ${x.e===eng?"selected":""}>${esc(x.e)} (${x.n})</option>`).join("")}</select></label>
     <label class="en-sel">✅ Aprovação <select onchange="MapaObras.ocAprov(this.value)"><option value="sem" ${OC_FAPROV==="sem"?"selected":""}>Sem aprovação</option><option value="aprov" ${OC_FAPROV==="aprov"?"selected":""}>Aprovadas no MC (${nAprov})</option><option value="todas" ${OC_FAPROV==="todas"?"selected":""}>Todas</option></select></label>
     <label class="en-sel">🏭 Fornecedor <select onchange="MapaObras.ocForn(this.value)"><option value="">Todos (${doEngTodos.length})</option>${Object.keys(forns).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(f=>`<option value="${esc(f)}" ${f===forn?"selected":""}>${esc(f)} (${forns[f]})</option>`).join("")}</select></label>
-    <span class="quem">Linha vermelha = <b>NF anexada</b> na OC. O pagamento só sai depois do <b>SIM</b>. Marque <b>SIM</b> quando terminar. Rocha Mármores / VIDRO ALVES / Segurar Monitoramento 24h: instalação concluída → o SIM aprova a OC · Serralheria do Fabio / Ideia Calhas e Rufos: serviço finalizado → o SIM passa a 2ª parcela para o próximo dia útil.</span></div>`;
+    <span class="quem">Linha vermelha = <b>NF anexada</b> na OC. O pagamento só sai depois do <b>LIBERAR</b>. Clique em <b>LIBERAR</b> quando terminar. Rocha Mármores / VIDRO ALVES / Segurar Monitoramento 24h: instalação concluída → o LIBERAR aprova a OC · Serralheria do Fabio / Ideia Calhas e Rufos: serviço finalizado → o LIBERAR passa a 2ª parcela para o próximo dia útil.</span></div>`;
   const hoje=hojeISO();
   /* 16/11 (tarde): da OC mais antiga para a mais nova */
   const corpo=vis.slice().sort((a,b)=>String(a.criada_em||"9999").localeCompare(String(b.criada_em||"9999"))||(a.numero||0)-(b.numero||0)).map(it=>{
@@ -1143,15 +1143,15 @@ function pintarOcs(){
   box.innerHTML=barra+(OCS.aviso?`<div class="vazio" style="border:0">${esc(OCS.aviso)}</div>`:"")+
     (vis.length?`<div class="oc-tab"><table><thead><tr><th>Obra</th><th>Fornecedor</th><th>Nº OC</th><th>Data da solicitação</th><th>Criação da OC</th><th>Engenheiro</th><th>Instalado / finalizado?</th><th>Mais Controle</th></tr></thead><tbody>${corpo}</tbody></table></div>`
       :`<div class="vazio" style="border:0">${OC_FAPROV==="aprov"?"Nenhuma OC aprovada no Mais Controle":"✅ Nenhuma compra esperando conferência"}${eng?" para "+esc(eng):""}${forn?" de "+esc(forn):""}.</div>`)+
-    `<div style="padding:8px 12px;font-size:12px;color:var(--text3);border-top:1px solid var(--border2)">${abertas.filter(ocEsperaEng).length} esperando o engenheiro${nNf?` · <b style="color:#c0392b">${nNf} com NF anexada</b>`:""} · ${abertas.filter(x=>!ocEsperaEng(x)).length} com SIM esperando o robô · ${feitas.length} feita${feitas.length===1?"":"s"} no MC${lnk}${OCS.em?" · "+(navigator.onLine?"":"<b>offline</b> — ")+"lista de "+new Date(OCS.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`;
+    `<div style="padding:8px 12px;font-size:12px;color:var(--text3);border-top:1px solid var(--border2)">${abertas.filter(ocEsperaEng).length} esperando o engenheiro${nNf?` · <b style="color:#c0392b">${nNf} com NF anexada</b>`:""} · ${abertas.filter(x=>!ocEsperaEng(x)).length} liberadas esperando o robô · ${feitas.length} feita${feitas.length===1?"":"s"} no MC${lnk}${OCS.em?" · "+(navigator.onLine?"":"<b>offline</b> — ")+"lista de "+new Date(OCS.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""}</div>`;
 }
 async function responderOc(id,resp){
   const it=((OCS&&OCS.itens)||[]).find(x=>x.oc_id===id); if(!it) return;
   if(it.resposta===resp&&!(resp==="SIM"&&it.robo_situacao==="ERRO")) return;
   if(resp==="NAO"&&it.resposta!=="SIM") return;
-  if(resp==="NAO"&&!confirm(`Desfazer o SIM da OC ${it.numero}?\n\nEla volta a esperar a conferência.`)) return;
+  if(resp==="NAO"&&!confirm(`Desfazer a liberação da OC ${it.numero}?\n\nEla volta a esperar a conferência.`)) return;
   const ac=OC_ACAO[it.acao]||{d:""};
-  if(resp==="SIM"&&!confirm(`Confirmar SIM na OC ${it.numero} (${it.fornecedor})?\n\n${it.obra||""}\n\n${it.acao==="PARCELA"?"O serviço foi finalizado":"A instalação foi concluída"}. Com o SIM o robô ${it.acao==="PARCELA"?"passa a 2ª parcela do lançamento para o próximo dia útil":"aprova a OC no Mais Controle e o pagamento é liberado"}.`)) return;
+  if(resp==="SIM"&&!confirm(`Liberar a OC ${it.numero} (${it.fornecedor})?\n\n${it.obra||""}\n\n${it.acao==="PARCELA"?"O serviço foi finalizado":"A instalação foi concluída"}. Ao liberar, o robô ${it.acao==="PARCELA"?"passa a 2ª parcela do lançamento para o próximo dia útil":"aprova a OC no Mais Controle e o pagamento é liberado"}.`)) return;
   const antes=Object.assign({},it);
   Object.assign(it,{resposta:resp,respondido_por:(S.nome||S.login||"")+" (enviando)",respondido_em:new Date().toISOString(),robo_situacao:null,robo_msg:null});
   pintarOcs();
@@ -1160,7 +1160,7 @@ async function responderOc(id,resp){
   if(r.fila){ toast("Sem internet: a resposta fica guardada e sobe sozinha."); lsSet(K_OCS,OCS); return; }
   if(r.r&&r.r.item) Object.assign(it,r.r.item);
   lsSet(K_OCS,OCS); pintarOcs();
-  toast(resp==="SIM"?(r.r&&r.r.robo==="pedido"?"✅ SIM gravado — o robô já foi chamado para fazer no Mais Controle.":"✅ SIM gravado — o robô faz no Mais Controle na próxima rodada."):"SIM desfeito — a OC volta a esperar a conferência.");
+  toast(resp==="SIM"?(r.r&&r.r.robo==="pedido"?"✅ Liberado — o robô já foi chamado para fazer no Mais Controle.":"✅ Liberado — o robô faz no Mais Controle na próxima rodada."):"Liberação desfeita — a OC volta a esperar a conferência.");
 }
 
 /* =====================================================================
