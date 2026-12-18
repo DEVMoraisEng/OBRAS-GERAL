@@ -1036,7 +1036,10 @@ let OCS=lsGet(K_OCS,null), OC_ENG=lsGet("og_oc_eng",""), OC_VER_FEITAS=false, OC
 /* 03/12/26 (dono, PDF CORREÇÕES PORTAL): OC já APROVADA no Mais Controle não precisa mais ficar na lista — filtro
    "Aprovação": Sem aprovação (padrão) · Aprovadas (com a data da aprovação) · Todas. A Rocha / VIDRO ALVES aprovada
    SEM o SIM ainda conta como "sem aprovação": o robô volta ela para "Aguardando aprovação" até o engenheiro confirmar. */
-const ocAprovada=it=>String(it.aprovacao_mc||"").toUpperCase()==="APPROVED"&&!(it.acao==="APROVAR"&&it.resposta!=="SIM"&&!ocFeita(it));
+/* 18/12 (dono, OC 10090 da Ideia Calhas): na Serralheria / Ideia (2ª parcela) a OC já chega Aprovada — a 1ª parcela sai na hora.
+   O que espera o engenheiro é a 2ª parcela: ela só sai da lista padrão quando o robô terminar (FEITO). Antes, a OC aprovada
+   sumia no filtro "Sem aprovação" e o engenheiro nunca via o alerta. */
+const ocAprovada=it=>String(it.aprovacao_mc||"").toUpperCase()==="APPROVED"&&(it.acao==="PARCELA"?ocFeita(it):!(it.acao==="APROVAR"&&it.resposta!=="SIM"&&!ocFeita(it)));
 const dtHora=v=>v?new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
 /* 17/11: na Rocha / VIDRO ALVES o que o engenheiro confere é a INSTALAÇÃO (não a entrega) */
 const OC_ACAO={APROVAR:{l:"instalação",d:"SIM aprova a OC no Mais Controle"},
@@ -1066,6 +1069,8 @@ const OC_APROV={APPROVED:["Aprovado no MC","#7c8ea0"],AWAITING_APPROVAL:["Aguard
 function chipAprovMc(it){
   /* 17/11 (dono): a Rocha / VIDRO ALVES aprovada e sem lançamento ainda não voltou — mostra para onde ela vai */
   if(it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR") return `<span class="chip" style="background:#d9922b">⏳ vai para Aguardando aprovação</span><div class="quem">hoje está Aprovado no MC — o robô ajusta na próxima rodada</div>`;
+  /* 18/12: Serralheria / Ideia — OC aprovada, 1ª parcela liberada; a 2ª espera o SIM */
+  if(it.aprovacao_mc==="APPROVED"&&it.acao==="PARCELA") return `<span class="chip" style="background:#d9922b">⏳ 2ª parcela espera o SIM</span><div class="quem">OC aprovada no MC${it.aprovado_em?" em "+esc(dtHora(it.aprovado_em)):""} · 1ª parcela liberada</div>`;
   const a=OC_APROV[String(it.aprovacao_mc||"").toUpperCase()]; if(!a) return "";
   if(it.aprovacao_mc==="APPROVED"&&it.aprovado_em) return `<span class="chip" style="background:${a[1]}">${a[0]}</span><div class="quem">aprovada em ${esc(dtHora(it.aprovado_em))}</div>`;
   const dica=it.aprovacao_mc==="APPROVED"&&it.acao==="APROVAR"?' title="Sem lançamento: o robô volta para Aguardando aprovação até o SIM"':"";
@@ -1113,7 +1118,7 @@ function pintarOcs(){
   const barra=`<div class="med-barra"><label class="en-sel">👷 Engenheiro <select onchange="MapaObras.ocEng(this.value)"><option value="">Todos (${todas.length})</option>${engs.map(x=>`<option value="${esc(x.e)}" ${x.e===eng?"selected":""}>${esc(x.e)} (${x.n})</option>`).join("")}</select></label>
     <label class="en-sel">✅ Aprovação <select onchange="MapaObras.ocAprov(this.value)"><option value="sem" ${OC_FAPROV==="sem"?"selected":""}>Sem aprovação</option><option value="aprov" ${OC_FAPROV==="aprov"?"selected":""}>Aprovadas no MC (${nAprov})</option><option value="todas" ${OC_FAPROV==="todas"?"selected":""}>Todas</option></select></label>
     <label class="en-sel">🏭 Fornecedor <select onchange="MapaObras.ocForn(this.value)"><option value="">Todos (${doEngTodos.length})</option>${Object.keys(forns).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(f=>`<option value="${esc(f)}" ${f===forn?"selected":""}>${esc(f)} (${forns[f]})</option>`).join("")}</select></label>
-    <span class="quem">Linha vermelha = <b>NF anexada</b> na OC. O pagamento só sai depois do <b>SIM</b>. Marque <b>SIM</b> quando terminar. Rocha Mármores / VIDRO ALVES: instalação concluída → o SIM aprova a OC · Serralheria do Fabio / Ideia Calhas e Rufos: serviço finalizado → o SIM passa a 2ª parcela para o próximo dia útil.</span></div>`;
+    <span class="quem">Linha vermelha = <b>NF anexada</b> na OC. O pagamento só sai depois do <b>SIM</b>. Marque <b>SIM</b> quando terminar. Rocha Mármores / VIDRO ALVES / Segurar Monitoramento 24h: instalação concluída → o SIM aprova a OC · Serralheria do Fabio / Ideia Calhas e Rufos: serviço finalizado → o SIM passa a 2ª parcela para o próximo dia útil.</span></div>`;
   const hoje=hojeISO();
   /* 16/11 (tarde): da OC mais antiga para a mais nova */
   const corpo=vis.slice().sort((a,b)=>String(a.criada_em||"9999").localeCompare(String(b.criada_em||"9999"))||(a.numero||0)-(b.numero||0)).map(it=>{
@@ -1161,7 +1166,7 @@ async function responderOc(id,resp){
 /* =====================================================================
  * SOLICITAÇÕES SEM OC — 19/11/26 (dono)
  * Solicitações de compra "Em aprovação" ou "A atender" com pelo menos um item
- * cujo nome COMEÇA com Bancada, Janela, Calha, Rufo ou Portão e que ainda NÃO
+ * cujo nome COMEÇA com Bancada, Janela, Calha, Rufo, Portão, Concertina ou Cerca elétrica e que ainda NÃO
  * virou ordem de compra, contando os dias corridos desde a data da
  * solicitação. Saem quando a OC é criada ou a solicitação muda de status.
  * Quem traz é o robô ocs do servidor (tabela oc_solicitacao do Supabase),
@@ -1197,7 +1202,7 @@ function pintarSols(){
   const engs=comEng(engsDe(todas),eng);
   const barra=`<div class="med-barra"><label class="en-sel">👷 Engenheiro <select onchange="MapaObras.solEng(this.value)"><option value="">Todos (${todas.length})</option>${engs.map(x=>`<option value="${esc(x.e)}" ${x.e===eng?"selected":""}>${esc(x.e)} (${x.n})</option>`).join("")}</select></label>
     <label class="en-sel">🧱 Material <select onchange="MapaObras.solCat(this.value)"><option value="">Todos (${doEng.length})</option>${Object.keys(cats).sort((a,b)=>a.localeCompare(b,"pt-BR")).map(c=>`<option value="${esc(c)}" ${c===cat?"selected":""}>${esc(c)} (${cats[c]})</option>`).join("")}</select></label>
-    <span class="quem">Solicitações <b>Em aprovação</b> ou <b>A atender</b> com algum item cujo nome começa com <b>Bancada</b>, <b>Janela</b>, <b>Calha</b>, <b>Rufo</b> ou <b>Portão</b>. Saem daqui quando a OC é criada ou quando a solicitação muda de status no Mais Controle.</span></div>`;
+    <span class="quem">Solicitações <b>Em aprovação</b> ou <b>A atender</b> com algum item cujo nome começa com <b>Bancada</b>, <b>Janela</b>, <b>Calha</b>, <b>Rufo</b>, <b>Portão</b>, <b>Concertina</b> ou <b>Cerca elétrica</b>. Saem daqui quando a OC é criada ou quando a solicitação muda de status no Mais Controle.</span></div>`;
   const corpo=vis.map(x=>{
     const d=ocDoc(x), ir=d&&d.ref?`onclick="MapaObras.irPara('${esc(d.setor||"")}','${esc(d.ref)}')"`:"";
     const n=x.dias, cor=n==null?"":n>=15?"#dc5b2f":n>=7?"#d9922b":"#7c8ea0";
