@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:48:13.624730+00:00",
+ "updated_at": "2026-12-18T15:57:50.225969+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -12533,12 +12533,12 @@
    "entregou_casa": "NÃO",
    "processo_conforme": "SIM",
    "casa_apta_vistoria": "SIM",
-   "agendou_pre_vistoria": "NÃO",
+   "agendou_pre_vistoria": "SIM",
    "data_pre_vistoria": "2026-12-17",
-   "reparos_pre_vistoria": "NÃO",
+   "reparos_pre_vistoria": "EXECUTANDO REPAROS",
    "conferencia": null,
    "obs_conferencia": null,
-   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":15,\"ret\":\"2026-12-02\",\"trav\":\"2026-12-17\"},\"r\":{\"ini\":\"2026-12-17\",\"ret\":\"2026-12-17\",\"acc\":0,\"trav\":null},\"em\":\"2026-12-17T13:58:20.700Z\",\"por\":\"Isaac Natan\"}",
+   "contador": "{\"a\":{\"ini\":\"2026-12-02\",\"acc\":15,\"ret\":\"2026-12-02\",\"trav\":\"2026-12-17\"},\"r\":{\"ini\":\"2026-12-17\",\"ret\":\"2026-12-17\",\"acc\":0,\"trav\":null},\"em\":\"2026-12-18T15:46:37.522Z\",\"por\":\"Isaac Natan\"}",
    "data_entrega": null,
    "vist_completo": 2,
    "vist_prestador": 0,
@@ -16123,7 +16123,9 @@
     "2026-09-01",
     "MANHÃ"
    ],
-   "pv": {}
+   "pv": {
+    "2": "2026-12-17"
+   }
   },
   "BR 12": {
    "status": "acima_prazo",
@@ -16646,6 +16648,15 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-18T15:57:50.225969+00:00",
+   "ref": "BR 13",
+   "endereco": "RPB 24 QD 26A LT 11",
+   "setor": "PQ DOS BURITIS",
+   "tipo": "pre_vistoria",
+   "casa": "2",
+   "data_pv": "2026-12-17"
+  },
   {
    "em": "2026-12-16T19:17:54.398849+00:00",
    "ref": "JP2",
