@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:57:50.225969+00:00",
+ "updated_at": "2026-12-18T16:57:44.128166+00:00",
  "modelo3d_conferido": true,
  "documentos": [
   {
@@ -1774,9 +1774,9 @@
    "eng": "Isaac Natan",
    "despachante": "YAN",
    "previsao_inicio_obra": "2026-11-15",
-   "obra_iniciada": "NÃO",
+   "obra_iniciada": "SIM",
    "obra_finalizada": "NÃO",
-   "data_inicio_obra": null,
+   "data_inicio_obra": "2026-12-10",
    "data_termino_obra": null,
    "agendou_habite_se": "NÃO",
    "aprovou_habite_se": "NÃO",
@@ -1814,9 +1814,9 @@
    "eng": "Isaac Natan",
    "despachante": null,
    "previsao_inicio_obra": "2026-12-07",
-   "obra_iniciada": "NÃO",
+   "obra_iniciada": "SIM",
    "obra_finalizada": "NÃO",
-   "data_inicio_obra": null,
+   "data_inicio_obra": "2026-12-10",
    "data_termino_obra": null,
    "agendou_habite_se": "NÃO",
    "aprovou_habite_se": "NÃO",
@@ -14811,7 +14811,7 @@
    "pv": {}
   },
   "FL 7": {
-   "status": "nao_iniciado",
+   "status": "em_andamento",
    "prazo": null,
    "endereco": "FL 27 QD 37 LT 09",
    "setor": "FLORENÇA",
@@ -14819,7 +14819,7 @@
    "pv": {}
   },
   "FL 6": {
-   "status": "nao_iniciado",
+   "status": "em_andamento",
    "prazo": null,
    "endereco": "FL 27 QD 37 LT 08",
    "setor": "FLORENÇA",
@@ -16648,6 +16648,24 @@
   }
  },
  "eventos": [
+  {
+   "em": "2026-12-18T16:57:44.128166+00:00",
+   "ref": "FL 7",
+   "endereco": "FL 27 QD 37 LT 09",
+   "setor": "FLORENÇA",
+   "tipo": "status",
+   "de": "nao_iniciado",
+   "para": "em_andamento"
+  },
+  {
+   "em": "2026-12-18T16:57:44.128166+00:00",
+   "ref": "FL 6",
+   "endereco": "FL 27 QD 37 LT 08",
+   "setor": "FLORENÇA",
+   "tipo": "status",
+   "de": "nao_iniciado",
+   "para": "em_andamento"
+  },
   {
    "em": "2026-12-18T15:57:50.225969+00:00",
    "ref": "BR 13",
