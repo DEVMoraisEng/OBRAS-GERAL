@@ -1556,24 +1556,54 @@ function reabrirPainel(){ if(!ATIVO) return; if(MODO==="casas") abrirCasa(ATIVO,
  * marcada · Entregue. Abre sem internet depois da primeira vez.
  * ===================================================================== */
 const VENDAS_ARQ={acropole:"acropole",esmeraldas:"esmeraldas",florenca:"florenca",ipanema:"ipanema",joaobraz:"joaobraz2",
-  marques:"marquesdeabreu",buritis:"pqdosburitis",ravena:"ravena",solarville:"solarville",terrabela:"terrabela"};
-const CS={vist:{l:"Vistoria marcada",c:"#f57c00"},vend:{l:"Vendida",c:"#4a90d9"},disp:{l:"Disponível",c:"#27c45e"},entr:{l:"Entregue",c:"#8e44ad"},sem:{l:"Sem cadastro",c:"#b0bec5"}};
-const CS_ORDEM=["vist","vend","disp","entr"];
-const K_MV="og_mv_v1";
+  marques:"marquesdeabreu",buritis:"pqdosburitis",ravena:"ravena",solarville:"solarville",terrabela:"terrabela",
+  jardim_petropolis:"jardimpetropolis",portal_do_oriente:"portaldooriente"};   // 18/12: os dois últimos já tinham mapa de vendas
+/* 18/12/2026 (Morais): o modo Casas segue a REGRA TRAVADA do mapa de vendas (PORTAL-MORAIS/REGRAS-TRAVADAS.md) em tudo
+   que vem antes da entrega — Em breve, Disponível, Casa modelo, Reservada, Vendida —, com as cores do mapa de vendas,
+   para os dois mapas mostrarem a mesma coisa. Vendida = contrato armazenado (o "vendida" do mapa_vendas.json), não mais
+   "tem linha no banco de vendas"; com cliente e sem contrato = Reservada, como lá. Depois da venda continuam as fases do
+   engenheiro: Vistoria marcada e Entregue. */
+const CS={breve:{l:"Em breve",c:"#8FAABB"},disp:{l:"Disponível",c:"#3ABCB0"},res:{l:"Reservada",c:"#1F5FD0"},mod:{l:"Casa modelo",c:"#D4A800"},
+  vend:{l:"Vendida",c:"#C83C3C"},vist:{l:"Vistoria marcada",c:"#f57c00"},entr:{l:"Entregue",c:"#8e44ad"},sem:{l:"Sem cadastro",c:"#b0bec5"}};
+const CS_ORDEM=["mod","disp","res","vist","vend","entr","breve"];     // lote com mais de uma casa: igual ao mapa de vendas, o que ainda vende ganha
+const CS_LEGENDA=["breve","disp","res","mod","vend","vist","entr"];
+const K_MV="og_mv_v2";                                               // v2: guarda também valor, reserva e prazo (v1 não tinha)
+const RESERVA_MS_PADRAO=24*3600e3;
+/* reservada como no mapa de vendas: com cliente/processo (sem prazo) ou reserva manual dentro do prazo do loteamento
+   (reservaHoras, Ajustes › Comercial, quando o dado vem do banco; sem ele, 24 h) */
+function reservadaMv(x){
+  if(up(x.reservada)!=="SIM") return false;
+  if(up(x.motivoReserva)==="CLIENTE") return true;
+  const ini=x.dataReserva?new Date(x.dataReserva):null; if(!ini||isNaN(ini.getTime())) return true;
+  const h=Number(x.reservaHoras); return (Date.now()-ini.getTime()) < ((Number.isFinite(h)&&h>0)?h*3600e3:RESERVA_MS_PADRAO);
+}
 let MODO="lotes", CASAS_SVG=null, CASAS_EL=[], MV=lsGet(K_MV,null), Z_LOTES=null, Z_CASAS=null, SVG_LOTES=null, LEG_LOTES="";
 const refK=r=>N(r).replace(/\s+/g,"");
 const paginaArq=()=>(location.pathname.split("/").pop()||"").replace(/\.html?$/i,"").toLowerCase();
 async function carregarMV(){
-  try{ const r=await fetch("../PORTAL-MORAIS/dist/mapa_vendas.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw 0;
-    const d=await r.json(); if(d&&d.rows){ MV=d; lsSet(K_MV,{rows:d.rows.map(x=>({id:x.id,endereco:x.endereco,casa:x.casa,ref:x.ref,setor:x.setor,vendida:x.vendida,entregou:x.entregou,modelo:x.modelo})),updated_at:d.updated_at}); } }
-  catch(e){ if(!MV) MV=lsGet(K_MV,null); }
+  let d=null;
+  /* 18/12: primeiro o banco (PORTAL-API 0226, chave mapaVendasBanco em 'novo'), igual ao mapa de vendas; senão o dist/ */
+  try{ const r=await fetch("/api/publico/mapa-vendas",{cache:"no-store",credentials:"same-origin"});
+    if(r.ok){ const j=await r.json(); if(j&&j.ok&&j.modo==="novo"&&Array.isArray(j.rows)&&j.rows.length) d=j; } }catch(e){}
+  if(!d){ try{ const r=await fetch("../PORTAL-MORAIS/dist/mapa_vendas.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){ const j=await r.json(); if(j&&j.rows) d=j; } }catch(e){} }
+  if(d){ MV=d; lsSet(K_MV,{rows:d.rows.map(x=>({id:x.id,endereco:x.endereco,casa:x.casa,ref:x.ref,setor:x.setor,vendida:x.vendida,entregou:x.entregou,
+    modelo:x.modelo,valorMao:x.valorMao,reservada:x.reservada,dataReserva:x.dataReserva,motivoReserva:x.motivoReserva,reservaHoras:x.reservaHoras})),updated_at:d.updated_at}); }
+  else if(!MV) MV=lsGet(K_MV,null);
   if(MODO==="casas") pintarCasas();
 }
 function casasDoRef(ref){
   const k=refK(ref), rows=((MV&&MV.rows)||[]).filter(x=>refK(x.ref)===k);
   return rows.map(x=>{ const v=vendaPorId(String(x.id||"").replace(/-/g,""))||vendasLista.find(y=>N(y.endereco)===N(x.endereco)&&String(y.casa)===String(x.casa))||null;
     const ent=POSITIVOS.indexOf(up((v&&v.entregou_casa)||x.entregou))>=0;
-    let st="disp"; if(ent) st="entr"; else if(v&&(up(v.agendou_pre_vistoria)==="SIM"||v.data_pre_vistoria)) st="vist"; else if(x.vendida||v) st="vend";
+    let st;
+    if(ent) st="entr";
+    else if(v&&(up(v.agendou_pre_vistoria)==="SIM"||v.data_pre_vistoria)) st="vist";
+    else if(x.vendida) st="vend";
+    else if(reservadaMv(x)) st="res";
+    else if(x.valorMao==null) st="breve";
+    else if(up(x.modelo)==="SIM") st="mod";
+    else st="disp";
     return {mv:x,v,st}; }).sort((a,b)=>(+a.mv.casa||0)-(+b.mv.casa||0));
 }
 function stDoRef(ref){ const l=casasDoRef(ref); if(!l.length) return "sem"; for(const s of CS_ORDEM) if(l.some(x=>x.st===s)) return s; return "sem"; }
@@ -1582,9 +1612,9 @@ function pintarCasas(){
   CASAS_EL.forEach(el=>{ const st=stDoRef(el.id); el.style.fill=CS[st].c; el.style.fillOpacity=st==="sem"?".35":".62"; el.style.cursor="pointer";
     el.classList.toggle("ativo",refK(el.id)===refK(ATIVO||"")); });
   const ag=$("casas-resumo"); if(ag){ const c={}; CASAS_EL.forEach(el=>casasDoRef(el.id).forEach(x=>{ c[x.st]=(c[x.st]||0)+1; }));
-    ag.innerHTML=CS_ORDEM.map(s=>`<span><i style="background:${CS[s].c}"></i>${CS[s].l} <b>${c[s]||0}</b></span>`).join(""); }
+    ag.innerHTML=CS_LEGENDA.map(s=>`<span><i style="background:${CS[s].c}"></i>${CS[s].l} <b>${c[s]||0}</b></span>`).join(""); }
 }
-function legendaCasas(){ return `<span class="leg-tit">Casas:</span>${CS_ORDEM.map(s=>`<span><i style="background:${CS[s].c}"></i>${CS[s].l}</span>`).join("")}<span><i style="background:${CS.sem.c}"></i>${CS.sem.l}</span><span class="sep"></span><span class="leg-tot" id="casas-resumo"></span>`; }
+function legendaCasas(){ return `<span class="leg-tit">Casas:</span>${CS_LEGENDA.map(s=>`<span><i style="background:${CS[s].c}"></i>${CS[s].l}</span>`).join("")}<span><i style="background:${CS.sem.c}"></i>${CS.sem.l}</span><span class="sep"></span><span class="leg-tot" id="casas-resumo"></span>`; }
 async function modoMapa(m){
   if(m===MODO) return;
   const vp=$("vp"), lot=$("mapa-svg"); if(!vp||!lot) return;
@@ -1645,7 +1675,9 @@ function abrirCasa(ref,semRolar){
           ${(()=>{ const pa=precisaApta(v)?prazoApta(v):null, pe=prazoEntrega(v); return (pa||pe)?`<div class="en-al">${pa?`<span class="chip en-${pa.n}">${esc(pa.t)}</span>`:""}${pe?`<span class="chip en-${pe.n}">${esc(pe.t)}</span>`:""}</div>`:""; })()}
           ${naVistoria(v)?`<div class="cc-bts">${botaoVistoria(v)}</div>`:""}
           <div class="cc-vt">📄 Vistorias e documentos</div><div class="vist vist-in" id="cc-vist-${esc(v.id)}"><div class="info">Carregando…</div></div>`
-          :`<div class="en-info">${x.st==="entr"?"Entregue.":x.st==="vend"?"Vendida — ainda sem os dados da entrega no mapa.":"Disponível para venda."}</div>`}</div>`; }).join("")}</div>`;
+          :`<div class="en-info">${x.st==="entr"?"Entregue.":x.st==="vend"?"Vendida — ainda sem os dados da entrega no mapa."
+            :x.st==="res"?(up(x.mv.motivoReserva)==="CLIENTE"?"Reservada: tem cliente e o contrato ainda não foi armazenado.":"Reservada (reserva manual).")
+            :x.st==="breve"?"Em breve: ainda sem valor de venda.":x.st==="mod"?"Casa modelo, disponível para venda.":"Disponível para venda."}</div>`}</div>`; }).join("")}</div>`;
   if(!semRolar&&window.innerWidth<1100) p.scrollIntoView({behavior:"smooth",block:"start"});
   const vs=l.map(x=>x.v).filter(Boolean);
   if(vs.length) carregarVistoria().then(async()=>{ for(const v of vs){ if(ATIVO!==ref) return;
